@@ -1,0 +1,4 @@
+{% set isEs = lang == "es" %}
+<ul class="terms">
+  {% for t in (plans.terms_es if isEs else plans.terms_en) %}<li><strong>{{ t[0] }}</strong> {{ t[1] }}</li>{% endfor %}
+</ul>

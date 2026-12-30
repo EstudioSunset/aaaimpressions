@@ -1,0 +1,15 @@
+{# Closing call to action for marketing pages. `goal` (front matter) preselects the objective. #}
+{% set isEs = lang == "es" %}
+{% set c = cta or {} %}
+<section class="band">
+  <div class="wrap band__grid">
+    <div>
+      <h2>{{ c.title or ("Descubre dónde estás perdiendo clientes." if isEs else "Find out where you're losing customers.") }}</h2>
+      <p>{{ c.text or ("Mándanos tu sitio web o tu página de redes. Revisamos lo que ve un cliente, lo que se está midiendo y qué arreglaríamos primero. Gratis y sin compromiso." if isEs else "Send us your website or social page. We look at what a customer sees, what is being tracked and what we would fix first. Free, with no obligation.") }}</p>
+    </div>
+    <div class="band__actions">
+      <a class="btn-light" href="{{ '/es/revision-de-marketing-gratis/' if isEs else '/en/free-marketing-review/' }}{{ '?goal=' + goal if goal }}" data-track="marketing_review_click" data-track-location="closing">{{ "Pedir mi revisión gratis" if isEs else "Get my free marketing review" }}</a>
+      <p>{{ "¿Prefieres hablar?" if isEs else "Rather talk?" }} <a href="tel:{{ site.phoneRaw }}">{{ site.phone }}</a> {{ "o" if isEs else "or" }} <a href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+    </div>
+  </div>
+</section>

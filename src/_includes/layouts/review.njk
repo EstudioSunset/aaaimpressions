@@ -1,0 +1,18 @@
+---
+layout: "base.njk"
+---
+<section class="page-top">
+  <div class="wrap review-grid">
+    <div>
+      <h1>{{ r.title }}</h1>
+      <p class="page-top__lede">{{ r.lede }}</p>
+      {% include "review-form.njk" %}
+    </div>
+    <aside>
+      <div class="aside-block"><h2>{{ r.lookTitle }}</h2><ol>{% for i in r.look %}<li>{{ i }}</li>{% endfor %}</ol></div>
+      <div class="aside-block"><h2>{{ r.nextTitle }}</h2><p>{{ r.next }}</p></div>
+      <div class="aside-block"><h2>{{ r.talkTitle }}</h2>{% include "contact-options.njk" %}</div>
+      <div class="aside-block"><p>{{ r.docs | safe }}</p></div>
+    </aside>
+  </div>
+</section>

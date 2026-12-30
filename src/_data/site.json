@@ -6,7 +6,8 @@
   "whatsapp": "https://wa.me/17729401928",
   "facebook": "https://www.facebook.com/aaaimpressionsmkt/",
   "baseUrl": "https://www.aaaimpressions.com",
-  "ogImage": "/assets/img/og-image-aaaimpresisons.webp",
+  "ogImage": "/assets/img/og-aaa-impressions-en.jpg",
+  "ogImageEs": "/assets/img/og-aaa-impressions-es.jpg",
   "ga4": "G-K9L6QJJH9V",
   "gtm": "GTM-WLV384L3",
   "hubspot": {

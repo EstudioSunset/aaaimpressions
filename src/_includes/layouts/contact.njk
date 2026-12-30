@@ -1,0 +1,21 @@
+---
+layout: "base.njk"
+---
+{% set isEs = lang == "es" %}
+<section class="page-top">
+  <div class="wrap">
+    <h1>{{ r.title }}</h1>
+    <p class="page-top__lede" style="margin-bottom:40px">{{ r.lede }}</p>
+    <div class="two-ways">
+      <div style="background:var(--tint)"><h2>{{ r.marketingTitle }}</h2><p>{{ r.marketing }}</p><a class="btn-primary" href="{{ '/es/revision-de-marketing-gratis/' if isEs else '/en/free-marketing-review/' }}" data-track="marketing_review_click" data-track-location="contact">{{ r.marketingCta }}</a></div>
+      <div><h2>{{ r.projectTitle }}</h2><p>{{ r.project }}</p><a class="btn-secondary" href="#request">{{ r.projectCta }}</a></div>
+    </div>
+  </div>
+</section>
+<section class="sec sec--tight" id="request" style="padding-top:0">
+  <div class="wrap review-grid">
+    <div><h2>{{ r.formTitle }}</h2><p class="page-top__lede">{{ r.formLede }}</p>{% include "contact-form.njk" %}</div>
+    <aside><div class="aside-block"><h2>{{ r.talkTitle }}</h2>{% include "contact-options.njk" %}</div>
+    <div class="aside-block"><h2>{{ r.whereTitle }}</h2><p>{{ r.where }}</p></div></aside>
+  </div>
+</section>

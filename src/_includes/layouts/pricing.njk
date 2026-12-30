@@ -1,0 +1,38 @@
+---
+layout: "base.njk"
+---
+{% set isEs = lang == "es" %}
+<section class="page-top" style="background:var(--tint)">
+  <div class="wrap">
+    <h1>{{ r.title }}</h1>
+    <p class="page-top__lede" style="margin-bottom:44px">{{ r.lede }}</p>
+    {% set planLevel = 2 %}{% include "plans-grid.njk" %}
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="sec__head"><h2>{{ r.compareTitle }}</h2></div>
+    <table class="compare">
+      <caption class="sr-only">{{ r.compareTitle }}</caption>
+      <thead><tr><td></td>{% for p in plans.items %}<th scope="col">{{ p.name }}<span>{{ p.price }}{{ "/mes" if isEs else "/month" }}</span></th>{% endfor %}</tr></thead>
+      <tbody>{% for row in plans.compare %}<tr><th scope="row">{{ row.es if isEs else row.en }}</th>{% for v in (row.v_es if isEs else row.v_en) %}<td data-plan="{{ plans.items[loop.index0].name }}"{% if v == "No incluido" or v == "Not included" %} class="is-no"{% endif %}><span>{{ v }}</span></td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+<section class="sec sec--tint sec--tight">
+  <div class="wrap">
+    <div class="sec__head"><h2>{{ r.termsTitle }}</h2></div>
+    {% include "plan-terms.njk" %}
+    <div class="sec__head" style="margin:44px 0 0"><h3 style="font-size:24px;margin-bottom:10px">{{ r.defTitle }}</h3><p>{{ r.def }}</p></div>
+  </div>
+</section>
+<section class="sec sec--tight" id="projects">
+  <div class="wrap h-projects">
+    <div><h2>{{ r.projectsTitle }}</h2><p>{{ r.projectsIntro }}</p><p style="margin-top:14px">{{ r.projectsNote | safe }}</p></div>
+    {% include "projects-list.njk" %}
+  </div>
+</section>
+<section class="sec sec--tint">
+  <div class="wrap h-faq"><h2>{{ r.faqTitle }}</h2>{% set faqItems = r.faq %}{% include "faq-list.njk" %}</div>
+</section>
+{% include "review-band.njk" %}

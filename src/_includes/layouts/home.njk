@@ -1,0 +1,122 @@
+---
+layout: "base.njk"
+---
+{% set isEs = lang == "es" %}
+{% set reviewUrl = "/es/revision-de-marketing-gratis/" if isEs else "/en/free-marketing-review/" %}
+{% set pricingUrl = "/es/paquetes/" if isEs else "/en/packages/" %}
+{% set workUrl = "/es/casos-de-estudio/" if isEs else "/en/case-studies/" %}
+
+<section class="h-hero">
+  <div class="wrap h-hero__grid">
+    <div class="h-hero__copy">
+      <h1>{{ h.hero.title }}</h1>
+      <p class="h-hero__lede">{{ h.hero.lede }}</p>
+      <div class="actions">
+        <a class="btn-primary" href="{{ reviewUrl }}" data-track="marketing_review_click" data-track-location="hero">{{ h.cta }}</a>
+        <a class="btn-secondary" href="#plans">{{ h.hero.cta2 }}</a>
+      </div>
+      <p class="h-hero__note">{{ h.hero.note }}</p>
+    </div>
+    {% include "visual-trail.njk" %}
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap h-problems">
+    <div class="h-problems__head">
+      <h2>{{ h.problems.title }}</h2>
+      <p>{{ h.problems.intro }}</p>
+    </div>
+    <ul class="h-problems__list">
+      {% for p in h.problems.items %}<li><p class="h-problems__quote">{{ p[0] }}</p><p>{{ p[1] }}</p></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="services">
+  <div class="wrap">
+    <div class="sec__head"><h2>{{ h.services.title }}</h2><p>{{ h.services.intro }}</p></div>
+    <div class="ledger">
+      {% for s in h.services.items %}
+      <article class="ledger__row">
+        <h3><a href="{{ s.url }}" data-track="service_interest" data-track-location="home_services" data-track-service="{{ s.id }}">{{ s.title }}</a></h3>
+        <p class="ledger__problem">{{ s.problem }}</p>
+        <div class="ledger__do">
+          <p>{{ s.what }}</p>
+          <p><strong>{{ h.services.outcomeLabel }}</strong> {{ s.outcome }}</p>
+        </div>
+        <p class="ledger__cta"><a class="textlink" href="{{ reviewUrl }}?goal={{ s.goal }}" data-track="marketing_review_click" data-track-location="home_services" data-track-service="{{ s.id }}">{{ s.cta }}</a></p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="ledger__more">{{ h.services.more | safe }}</p>
+  </div>
+</section>
+
+<section class="sec method" id="method">
+  <div class="wrap">
+    {% set m = h.method %}{% include "method.njk" %}
+  </div>
+</section>
+
+<section class="h-ind" id="industries" aria-labelledby="ind-title">
+  <h2 id="ind-title" class="sr-only">{{ h.industries.title }}</h2>
+  {% for i in h.industries.items %}
+  <div class="h-ind__side h-ind__side--{{ loop.index }}">
+    <div class="h-ind__in">
+      <h3>{{ i.title }}</h3>
+      <p>{{ i.text }}</p>
+      <ul>{% for l in i.links %}<li><a href="{{ l[0] }}">{{ l[1] }}</a></li>{% endfor %}</ul>
+      <a class="btn-secondary" href="{{ i.url }}" data-track="service_interest" data-track-location="home_industries" data-track-service="{{ i.id }}">{{ i.cta }}</a>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec__head"><h2>{{ h.work.title }}</h2><p>{{ h.work.intro }}</p></div>
+    {% include "case-list.njk" %}
+    <div class="h-work">
+      {% for idx in h.work.pick %}{% set it = portfolio.items[idx] %}
+      <figure>
+        <a href="{{ workUrl }}" data-track="portfolio_interaction" data-track-location="home" data-track-item="{{ it.cat }}"><img src="{{ it.img }}" srcset="{{ it.srcset }}" sizes="{{ '(min-width: 1024px) 760px, 92vw' if loop.first else '(min-width: 1024px) 370px, (min-width: 640px) 46vw, 92vw' }}" width="{{ it.width }}" height="{{ it.height }}" alt="{{ (it.alt_es if isEs else it.alt_en) | escape }}" loading="lazy" decoding="async"></a>
+        <figcaption>{{ it.es if isEs else it.en }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="h-work__note">{{ portfolio.disclaimer_es if isEs else portfolio.disclaimer_en }} <a class="textlink" href="{{ workUrl }}">{{ h.work.more }}</a></p>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="plans">
+  <div class="wrap">
+    <div class="sec__head"><h2>{{ h.plans.title }}</h2><p>{{ h.plans.intro }}</p></div>
+    {% include "plans-grid.njk" %}
+    <div class="plans-terms"><h3>{{ h.plans.termsTitle }}</h3>{% include "plan-terms.njk" %}
+    <a class="textlink" href="{{ pricingUrl }}">{{ h.plans.more }}</a></div>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="projects">
+  <div class="wrap h-projects">
+    <div><h2>{{ h.projects.title }}</h2><p>{{ h.projects.intro }}</p></div>
+    {% include "projects-list.njk" %}
+  </div>
+</section>
+
+<section class="sec h-founder" id="founder">
+  <div class="wrap h-founder__grid">
+    {% include "founder-photo.njk" %}
+    <div>{% set f = h.founder %}{% include "founder-story.njk" %}</div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="faq">
+  <div class="wrap h-faq">
+    <div><h2>{{ h.faq.title }}</h2><p>{{ h.faq.intro | safe }}</p></div>
+    {% set faqItems = h.faq.items %}{% include "faq-list.njk" %}
+  </div>
+</section>
+
+{% include "review-band.njk" %}

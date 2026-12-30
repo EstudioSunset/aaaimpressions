@@ -1,59 +1,22 @@
----json
-{
-  "lang": "es",
-  "hreflangEn": "/en/contact/",
-  "hreflangEs": "/es/contacto/",
-  "schema": "home",
-  "hideCta": true,
-  "title": "Contacto: solicita una propuesta | AAA Impressions",
-  "metaDescription": "Solicita una propuesta de marketing B2B o documentación bilingüe. Respuesta en un día hábil, en inglés o español. WhatsApp 772-940-1928.",
-  "breadcrumb": [
-    {
-      "label": "Contacto"
-    }
-  ],
-  "hero": {
-    "eyebrow": "Contacto",
-    "title": "Cuéntanos qué necesitas. <em>Te respondemos por escrito.</em>",
-    "lede": "Alcance, plazo y precio claros, en inglés o en español.",
-    "noCta": true
-  },
-  "sections": [],
-  "layout": "layouts/b2b-page.njk"
-}
 ---
-
-<section class="py-20 lg:py-24 bg-white">
-  <div class="mx-auto max-w-6xl px-5 grid lg:grid-cols-5 gap-12 lg:gap-16">
-    <div class="lg:col-span-3">
-      <h2 class="text-2xl mb-2">Solicita una propuesta</h2>
-      <p class="text-gray-500 mb-8">Respondemos en un día hábil con preguntas o una cotización por escrito.</p>
-      <form action="{{ site.contactEndpoint or 'https://api.web3forms.com/submit' }}" method="POST" class="grid sm:grid-cols-2 gap-5">
-        <input type="hidden" name="lang" value="es">
-        <input type="hidden" name="access_key" value="b7214d3c-a9cb-45a9-a3e9-718367dbc5fd">
-        <input type="hidden" name="subject" value="Nueva solicitud de propuesta B2B | AAA Impressions">
-        <input type="hidden" name="from_name" value="AAA Impressions Web">
-        <input type="hidden" name="redirect" value="{{ site.baseUrl }}/es/gracias-contacto/">
-        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-        <div><label for="ct-company" class="block text-sm font-semibold mb-2">Empresa <span style="color:var(--accent)" aria-hidden="true">*</span></label><input type="text" id="ct-company" name="company" required autocomplete="organization" class="w-full border px-4 py-3"></div>
-        <div><label for="ct-name" class="block text-sm font-semibold mb-2">Tu nombre <span style="color:var(--accent)" aria-hidden="true">*</span></label><input type="text" id="ct-name" name="name" required autocomplete="name" class="w-full border px-4 py-3"></div>
-        <div><label for="ct-role" class="block text-sm font-semibold mb-2">Puesto <span class="text-gray-500 font-normal">(opcional)</span></label><input type="text" id="ct-role" name="role" autocomplete="organization-title" class="w-full border px-4 py-3"></div>
-        <div><label for="ct-email" class="block text-sm font-semibold mb-2">Correo de trabajo <span style="color:var(--accent)" aria-hidden="true">*</span></label><input type="email" id="ct-email" name="email" required autocomplete="email" class="w-full border px-4 py-3"></div>
-        <div><label for="ct-phone" class="block text-sm font-semibold mb-2">Teléfono <span class="text-gray-500 font-normal">(opcional)</span></label><input type="tel" id="ct-phone" name="phone" autocomplete="tel" class="w-full border px-4 py-3"></div>
-        <div><label for="ct-service" class="block text-sm font-semibold mb-2">Servicio</label><select id="ct-service" name="service" class="w-full border px-4 py-3 bg-white"><option>Fichas técnicas con tu marca</option><option>Programa HazCom bilingüe</option><option>Letreros de seguridad OSHA/ANSI</option><option>Bloqueo y etiquetado (LOTO)</option><option>Materiales de montacargas</option><option>Carteles laborales</option><option>Etiquetas de químicos para piscina</option><option>Contenido de producto</option><option>Jingles y audio en español</option><option>Automatización con IA</option><option>Sitio web B2B</option><option>Google / Microsoft Ads</option><option>Branding</option><option>LinkedIn y redes</option><option>Otro</option></select></div>
-        <div><label for="ct-volume" class="block text-sm font-semibold mb-2">Volumen aproximado</label><select id="ct-volume" name="volume" class="w-full border px-4 py-3 bg-white"><option>1–25 unidades</option><option>26–100 unidades</option><option>Más de 100</option><option>Continuo / mensual</option><option>Aún no lo sé</option></select></div>
-        <div class="sm:col-span-2"><label for="ct-message" class="block text-sm font-semibold mb-2">¿Qué necesitas? <span style="color:var(--accent)" aria-hidden="true">*</span></label><textarea id="ct-message" name="message" required rows="5" class="w-full border px-4 py-3"></textarea></div>
-        <p class="sm:col-span-2 b2b-note text-sm">¿Tienes un archivo de muestra? Después de enviar, mándalo a <a class="underline" href="mailto:{{ site.email }}">{{ site.email }}</a> o por <a class="underline" href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
-        {% if site.turnstileSiteKey %}<div class="sm:col-span-2 cf-turnstile" data-sitekey="{{ site.turnstileSiteKey }}" data-language="es"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
-        <button type="submit" class="sm:col-span-2 btn-primary justify-center py-4">Enviar solicitud →</button>
-        <p class="sm:col-span-2 text-xs text-gray-500 text-center">Solo usamos tus datos para responder a esta solicitud.</p>
-      </form>
-    </div>
-    <aside class="lg:col-span-2 space-y-8">
-      <div><h3 class="text-lg mb-1">WhatsApp</h3><p class="text-gray-500 mb-2">La forma más rápida de mandar un archivo o una pregunta.</p><a class="font-semibold underline" href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">{{ site.phone }}</a></div>
-      <div><h3 class="text-lg mb-1">Teléfono</h3><p class="text-gray-500 mb-2">Se atiende en inglés o en español.</p><a class="font-semibold underline" href="tel:{{ site.phoneRaw }}">{{ site.phone }}</a></div>
-      <div><h3 class="text-lg mb-1">Email</h3><a class="font-semibold underline" href="mailto:{{ site.email }}">{{ site.email }}</a></div>
-      <div><h3 class="text-lg mb-1">Ubicación</h3><p class="text-gray-500">Treasure Coast, Florida · Remoto en todo EE.UU.</p></div>
-    </aside>
-  </div>
-</section>
+title: "Contacto AAA Impressions | Vero Beach, FL"
+metaDescription: "Pide una revisión de marketing gratis o una cotización para sitio web, fichas técnicas, letreros o traducción. Llama o escribe al 772-940-1928, en español o inglés."
+schema: "home"
+layout: "layouts/contact.njk"
+hreflangEn: "/en/contact/"
+hreflangEs: "/es/contacto/"
+r:
+  title: "¿En qué te ayudamos?"
+  lede: "Hay dos formas de empezar, según lo que necesites. En las dos recibes respuesta en un día hábil."
+  marketingTitle: "Quiero más clientes"
+  marketing: "Anuncios, sitio web, redes o medición. Empieza con una revisión gratis y recibe por escrito qué arreglar primero."
+  marketingCta: "Pedir mi revisión gratis"
+  projectTitle: "Necesito un proyecto específico"
+  project: "Fichas técnicas, letreros de seguridad, traducción, branding, un sitio web o una configuración única. Cuéntanos los detalles y recibe una cotización por escrito."
+  projectCta: "Pedir una cotización"
+  formTitle: "Pide una cotización"
+  formLede: "Alcance, plazo y precio por escrito, antes de empezar."
+  talkTitle: "Llama, manda un texto o escribe"
+  whereTitle: "Dónde trabajamos"
+  where: "Estamos en Vero Beach. En persona en todo el Treasure Coast y a distancia en todo Estados Unidos."
+---

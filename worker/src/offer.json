@@ -1,17 +1,124 @@
 {
-  "_readme": "Single source of truth for what the AI chat and the contact-form auto-reply say about the business. When you change a price or a service here, change the page too, then run `npm run check:offer` from the repo root: it fails if a price below is missing from its page or a page shows a price that is not listed here.",
+  "_readme": "Single source of truth for what the AI chat and the contact-form auto-reply say about the business. When you change a price or a service here, change the page too (monthly plans and projects live in src/_data/plans.json), then run `npm run check:offer` from the repo root: it fails if a price below is missing from its page or a page shows a price that is not listed here.",
   "about": [
-    "AAA Impressions: industrial marketing and bilingual technical documentation for manufacturers, warehouses and contractors.",
-    "Based in Vero Beach (Treasure Coast), Florida; works remotely across the US. English and Spanish in-house.",
-    "A person on our team personally reviews every request. Do not name or describe any individual person; always speak as the AAA Impressions team."
+    "AAA Impressions: owner-operated digital marketing and conversion optimization for contractors, manufacturers, distributors and growing businesses: paid advertising, websites, tracking and creative content.",
+    "It also produces bilingual technical documentation for industrial companies (spec sheets, safety materials, technical translation).",
+    "Based in Vero Beach, Florida. Serves the Treasure Coast (Vero Beach, Sebastian, Fort Pierce, Port St. Lucie, Stuart) and works remotely across the US. English and Spanish.",
+    "The owner personally reviews every request and does the work. Do not name or describe that person, and never mention a team, staff, employees or departments."
   ],
   "contact": {
+    "review_en": "/en/free-marketing-review/",
+    "review_es": "/es/revision-de-marketing-gratis/",
     "form_en": "/en/contact/",
     "form_es": "/es/contacto/",
     "whatsapp": "+1 772-940-1928",
     "email": "aaaimpressionsmarketing@gmail.com"
   },
   "items": [
+    {
+      "name": "Monthly marketing plans",
+      "prices": [
+        { "text": "Essential plan $800/mo: one ad platform, weekly optimization, conversion tracking, one landing page improvement, report and strategy call each month", "match": "$800" },
+        { "text": "Growth plan $1,250/mo: two ad platforms, two landing page improvements, four social graphics, two edited short videos, Google Business Profile management", "match": "$1,250" },
+        { "text": "Premium plan $1,800/mo: up to three ad platforms, three landing page improvements, eight social graphics, four edited short videos, two strategy calls", "match": "$1,800" },
+        { "text": "campaign setup from $500, one time", "match": "$500" }
+      ],
+      "note": "Ad spend is separate and paid directly to Google, Microsoft or Meta. The client owns the ad accounts. Videos use footage the client provides. New websites and extra production are quoted apart. No guaranteed rankings, leads or revenue.",
+      "page_en": "/en/packages/",
+      "page_es": "/es/paquetes/",
+      "not_prices": ["$250", "$1,200", "$2,500", "$75"]
+    },
+    {
+      "name": "Free marketing review: written notes on the visitor's website or social page, tracking and ads, with what to fix first. No obligation",
+      "prices": [],
+      "page_en": "/en/free-marketing-review/",
+      "page_es": "/es/revision-de-marketing-gratis/",
+      "not_prices": ["$1,000", "$3,000", "$10,000"]
+    },
+    {
+      "name": "Google Ads and Microsoft Advertising",
+      "prices": [
+        { "text": "campaign setup from $500", "match": "$500" },
+        { "text": "ongoing management inside the monthly plans, from $800/mo", "match": "$800" }
+      ],
+      "page_en": "/en/services/google-ads-treasure-coast/",
+      "page_es": "/es/servicios/google-ads-treasure-coast/",
+      "not_prices": ["$1,250"]
+    },
+    {
+      "name": "Facebook and Instagram advertising",
+      "prices": [
+        { "text": "campaign setup from $500", "match": "$500" },
+        { "text": "ongoing management inside the monthly plans, from $800/mo", "match": "$800" }
+      ],
+      "page_en": "/en/services/facebook-instagram-ads-treasure-coast/",
+      "page_es": "/es/servicios/publicidad-facebook-instagram-treasure-coast/",
+      "not_prices": ["$1,250"]
+    },
+    {
+      "name": "Websites and landing pages",
+      "prices": [
+        { "text": "landing page from $500", "match": "$500" },
+        { "text": "small business website from $1,200", "match": "$1,200" },
+        { "text": "industrial or B2B website from $2,500", "match": "$2,500" },
+        { "text": "B2B website with catalog from $4,500", "match": "$4,500" },
+        { "text": "website care from $150/mo", "match": "$150" }
+      ],
+      "page_en": "/en/services/web-design-treasure-coast/",
+      "page_es": "/es/servicios/diseno-web-treasure-coast/"
+    },
+    {
+      "name": "Conversion optimization and analytics (GA4, Tag Manager, Clarity, call and form tracking)",
+      "prices": [
+        { "text": "inside the monthly plans, from $800/mo", "match": "$800" }
+      ],
+      "page_en": "/en/services/conversion-rate-optimization/",
+      "page_es": "/es/servicios/optimizacion-de-conversiones/",
+      "not_prices": ["$500"]
+    },
+    {
+      "name": "Social media and creative content without paid ads",
+      "prices": [
+        { "text": "from $600/mo", "match": "$600" },
+        { "text": "two networks, or English and Spanish, from $900/mo", "match": "$900" }
+      ],
+      "page_en": "/en/services/social-media-management-treasure-coast/",
+      "page_es": "/es/servicios/manejo-redes-sociales-treasure-coast/",
+      "not_prices": ["$1,250"]
+    },
+    {
+      "name": "E-commerce marketing and automation",
+      "prices": [],
+      "note": "Custom quote.",
+      "page_en": "/en/services/ecommerce-marketing/",
+      "page_es": "/es/servicios/marketing-ecommerce/",
+      "not_prices": ["$800", "$300", "$600"]
+    },
+    {
+      "name": "Local marketing and SEO: Google Business Profile, local search, reviews",
+      "prices": [
+        { "text": "Google Business Profile optimization from $250", "match": "$250" }
+      ],
+      "page_en": "/en/services/digital-marketing-treasure-coast/",
+      "page_es": "/es/servicios/agencia-marketing-digital-treasure-coast/",
+      "not_prices": ["$1,250"]
+    },
+    {
+      "name": "Industrial branding",
+      "prices": [
+        { "text": "from $1,200", "match": "$1,200" },
+        { "text": "full identity from $2,800", "match": "$2,800" }
+      ],
+      "page_en": "/en/services/branding-logo-design-treasure-coast/",
+      "page_es": "/es/servicios/branding-diseno-logo-treasure-coast/"
+    },
+    {
+      "name": "Business printing (catalogs, line cards, trade show materials)",
+      "prices": [],
+      "note": "Quoted per job.",
+      "page_en": "/en/services/print-materials-treasure-coast/",
+      "page_es": "/es/servicios/materiales-impresos-treasure-coast/"
+    },
     {
       "name": "Spec sheets, cut sheets, data sheets and submittal packages under the client's brand",
       "prices": [
@@ -31,7 +138,9 @@
     },
     {
       "name": "Custom OSHA/ANSI-format safety signs in English and Spanish",
-      "prices": [{ "text": "packages from $500", "match": "$500" }],
+      "prices": [
+        { "text": "packages from $500", "match": "$500" }
+      ],
       "page_en": "/en/solutions/osha-ansi-safety-signs/",
       "page_es": "/es/soluciones/senalizacion-seguridad-osha-ansi/"
     },
@@ -63,30 +172,55 @@
     },
     {
       "name": "Bilingual AI automation (instant replies, chat assistants, follow-ups)",
-      "prices": [{ "text": "setup from $600 plus a flat monthly fee", "match": "$600" }],
+      "prices": [
+        { "text": "setup from $600 plus a flat monthly fee", "match": "$600" }
+      ],
       "page_en": "/en/solutions/ai-automation/",
       "page_es": "/es/soluciones/automatizacion-ia/"
-    },
-    {
-      "name": "Industrial marketing services: B2B websites, Google/Microsoft Ads, industrial branding, LinkedIn and social, business printing (catalogs, line cards, signage)",
-      "prices": [
-        { "text": "B2B websites from $2,500", "match": "$2,500" },
-        { "text": "Google/Microsoft Ads management from $500/mo", "match": "$500" },
-        { "text": "industrial branding from $1,200", "match": "$1,200" },
-        { "text": "LinkedIn and social from $600/mo", "match": "$600" }
-      ],
-      "page_en": "/en/services/",
-      "page_es": "/es/servicios/"
     }
   ],
   "more_pages": [
-    { "name": "Industries served: building materials, electrical and HVAC, plumbing and pool supply, warehousing and logistics", "page_en": "/en/industries/", "page_es": "/es/industrias/" },
-    { "name": "Work samples", "page_en": "/en/case-studies/", "page_es": "/es/casos-de-estudio/" },
-    { "name": "How we work", "page_en": "/en/how-we-work/", "page_es": "/es/como-trabajamos/" }
+    {
+      "name": "Marketing for contractors and home services: roofing, HVAC, pavers, pools, kitchen and bath remodeling",
+      "page_en": "/en/industries/contractor-marketing/",
+      "page_es": "/es/industrias/marketing-para-contratistas/"
+    },
+    {
+      "name": "Marketing for manufacturers, distributors and B2B e-commerce",
+      "page_en": "/en/industries/manufacturing-marketing/",
+      "page_es": "/es/industrias/marketing-para-fabricantes/"
+    },
+    {
+      "name": "All services",
+      "page_en": "/en/services/",
+      "page_es": "/es/servicios/"
+    },
+    {
+      "name": "About",
+      "page_en": "/en/about/",
+      "page_es": "/es/sobre-nosotros/"
+    },
+    {
+      "name": "Industries served: building materials, electrical and HVAC, plumbing and pool supply, warehousing and logistics",
+      "page_en": "/en/industries/",
+      "page_es": "/es/industrias/"
+    },
+    {
+      "name": "Work samples",
+      "page_en": "/en/case-studies/",
+      "page_es": "/es/casos-de-estudio/"
+    },
+    {
+      "name": "How we work",
+      "page_en": "/en/how-we-work/",
+      "page_es": "/es/como-trabajamos/"
+    }
   ],
   "rules": [
     "Every project gets a written proposal with scope, timeline and price before work starts.",
     "Compliance content (OSHA, HazCom, LOTO, forklift, FIFRA) is designed from content the CLIENT approves. AAA Impressions does not determine hazards, applicability or legal compliance and never says anything is \"certified\" or \"OSHA-compliant\".",
-    "Sample files are welcome by email or WhatsApp."
+    "Sample files are welcome by email or WhatsApp.",
+    "Never promise or estimate results, rankings, leads, cost per lead or revenue.",
+    "Never discuss the client list, past campaign numbers or the owner's personal or employment details. Results are published only when verified."
   ]
 }

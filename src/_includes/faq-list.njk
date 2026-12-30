@@ -1,0 +1,6 @@
+<div class="faq">
+  {% for it in faqItems %}<details><summary>{{ it.q }}</summary><p>{{ it.a | safe }}</p></details>{% endfor %}
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for it in faqItems %}{"@type":"Question","name":{{ it.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ it.a | striptags | dump | safe }}}}{{ "," if not loop.last }}{% endfor %}]}
+</script>

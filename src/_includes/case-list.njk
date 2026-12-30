@@ -1,0 +1,15 @@
+{# Verified results. Renders nothing until a case in _data/caseStudies.json is published and verified. #}
+{% set isEs = lang == "es" %}
+{% set hasCases = false %}
+{% for c in caseStudyPages %}{% if c.lang == lang %}{% set hasCases = true %}
+<article class="case" data-view-event="case_study_view" data-view-item="{{ c.slug }}">
+  {% if c.image %}<img src="{{ c.image }}" alt="{{ (c.image_alt_es if isEs else c.image_alt_en) | escape }}" width="{{ c.image_width }}" height="{{ c.image_height }}" loading="lazy" decoding="async">{% endif %}
+  <div>
+    <p class="case__kind">{{ c.relationship_es if isEs else c.relationship_en }}</p>
+    <h3><a href="{{ c.url }}">{{ c.title_es if isEs else c.title_en }}</a></h3>
+    <p>{{ c.summary_es if isEs else c.summary_en }}</p>
+    {% if c.metrics.length %}<dl class="case__metrics">{% for m in c.metrics %}<div><dt>{{ m.label_es if isEs else m.label_en }}</dt><dd>{{ m.value }}</dd></div>{% endfor %}</dl>
+    <p class="case__source">{{ c.source_es if isEs else c.source_en }}. {{ c.period_es if isEs else c.period_en }}.</p>{% endif %}
+  </div>
+</article>
+{% endif %}{% endfor %}

@@ -1,0 +1,32 @@
+{# Marketing review form. Same Worker, Turnstile and thank-you page as the contact form. #}
+{% set isEs = lang == "es" %}
+<div class="form-alert" data-form-alert role="alert" tabindex="-1" hidden>
+  {{ "No pudimos enviar tu solicitud. Tus respuestas siguen aquí: vuelve a intentarlo, o escríbenos por" if isEs else "Your request didn't go through. Your answers are still here: please try again, or reach us by" }}
+  <a href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a> {{ "o al" if isEs else "or at" }} <a href="tel:{{ site.phoneRaw }}">{{ site.phone }}</a>.
+</div>
+<form id="marketing-review-form" name="marketing_review" class="form" action="{{ site.contactEndpoint or 'https://api.web3forms.com/submit' }}" method="POST" data-lead-form="marketing_review"
+  data-label-title="{{ 'Solicitud de revisión de marketing gratis' if isEs else 'Free marketing review request' }}"
+  data-label-website="{{ 'Sitio web o redes' if isEs else 'Website or social page' }}" data-label-goal="{{ 'Objetivo' if isEs else 'Goal' }}" data-label-budget="{{ 'Presupuesto mensual de anuncios' if isEs else 'Monthly ad budget' }}" data-label-plan="{{ 'Plan de interés' if isEs else 'Plan of interest' }}" data-label-notes="{{ 'Comentarios' if isEs else 'Notes' }}">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <input type="hidden" name="form_type" value="marketing_review">
+  <input type="hidden" name="service" value="{{ 'Revisión de marketing gratis' if isEs else 'Free marketing review' }}">
+  <input type="hidden" name="message" value="{{ 'Solicitud de revisión de marketing gratis' if isEs else 'Free marketing review request' }}">
+  <input type="hidden" name="plan" value="">
+  <input type="hidden" name="access_key" value="b7214d3c-a9cb-45a9-a3e9-718367dbc5fd">
+  <input type="hidden" name="subject" value="{{ 'Nueva solicitud de revisión de marketing | AAA Impressions' if isEs else 'New marketing review request | AAA Impressions' }}">
+  <input type="hidden" name="from_name" value="AAA Impressions Web">
+  <input type="hidden" name="redirect" value="{{ site.baseUrl }}{{ '/es/gracias-contacto/' if isEs else '/en/contact-thank-you/' }}">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="plan-pick is-wide" data-plan-box hidden {% for p in plans.items %}data-plan-{{ p.id }}="{{ p.name }} ({{ p.price }}{{ '/mes' if isEs else '/month' }})" {% endfor %}>{{ "Te interesa el plan" if isEs else "Plan you're interested in:" }} <span data-plan-name></span></p>
+  <div><label for="mr-name">{{ "Tu nombre" if isEs else "Your name" }}</label><input type="text" id="mr-name" name="name" required autocomplete="name"></div>
+  <div><label for="mr-company">{{ "Nombre del negocio" if isEs else "Business name" }}</label><input type="text" id="mr-company" name="company" required autocomplete="organization"></div>
+  <div class="is-wide"><label for="mr-website">{{ "Sitio web o página de redes" if isEs else "Website or social media page" }}</label><p class="hint" id="mr-website-hint">{{ "¿Todavía no tienes? Escribe “ninguno”." if isEs else "Don't have one yet? Write “none”." }}</p><input type="text" id="mr-website" name="website" required inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" aria-describedby="mr-website-hint" data-hint="mr-website-hint"></div>
+  <div><label for="mr-email">{{ "Correo electrónico" if isEs else "Email" }}</label><input type="email" id="mr-email" name="email" required autocomplete="email"></div>
+  <div><label for="mr-phone">{{ "Teléfono" if isEs else "Phone" }} <span>({{ "opcional" if isEs else "optional" }})</span></label><input type="tel" id="mr-phone" name="phone" autocomplete="tel"></div>
+  <div><label for="mr-goal">{{ "¿Qué quieres mejorar primero?" if isEs else "What do you want to improve first?" }}</label><select id="mr-goal" name="goal" required><option value="">{{ "Elige una opción" if isEs else "Choose one" }}</option>{% for g in inquiry.goals %}<option data-slug="{{ g.slug }}">{{ g.es if isEs else g.en }}</option>{% endfor %}</select></div>
+  <div><label for="mr-budget">{{ "Inversión mensual en anuncios" if isEs else "Monthly ad budget" }} <span>({{ "opcional" if isEs else "optional" }})</span></label><select id="mr-budget" name="budget"><option value="">{{ "Prefiero no decir" if isEs else "I'd rather not say" }}</option>{% for b in inquiry.budgets %}<option data-slug="{{ b.slug }}">{{ b.es if isEs else b.en }}</option>{% endfor %}</select></div>
+  <div class="is-wide"><label for="mr-notes">{{ "¿Algo más que debamos saber?" if isEs else "Anything else we should know?" }} <span>({{ "opcional" if isEs else "optional" }})</span></label><textarea id="mr-notes" name="notes" rows="3"></textarea></div>
+  {% include "form-captcha.njk" %}
+  <button type="submit" class="btn-primary is-wide">{{ "Pedir mi revisión gratis" if isEs else "Get my free review" }}</button>
+  <p class="fine is-wide">{{ "Usamos tus datos solo para responder a esta solicitud. No te agregamos a ninguna lista de correos." if isEs else "We use your details only to answer this request. You won't be added to a mailing list." }}</p>
+</form>

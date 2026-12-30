@@ -11,14 +11,14 @@
       launcher: "Ask our AI assistant",
       title: "AAA Impressions assistant",
       sub: "AI · answers instantly, 24/7",
-      hello: "Hi! I can answer questions about our spec sheets, bilingual safety materials, B2B marketing and pricing. What are you working on?",
-      chips: ["What do spec sheets cost?", "Do you make bilingual safety signs?", "How do I get a quote?"],
+      hello: "Hi. I can answer questions about our marketing plans, ads, websites, technical documents and prices. What are you working on?",
+      chips: ["What's in the monthly plans?", "Can you manage my Google Ads?", "What do spec sheets cost?"],
       placeholder: "Type your question…",
       send: "Send",
       close: "Close chat",
-      note: "AI assistant: it can make mistakes. For a quote, our team replies personally.",
-      contact: "Request a proposal",
-      contactUrl: "/en/contact/",
+      note: "AI assistant: it can make mistakes. For a quote, you get a personal reply.",
+      contact: "Free marketing review",
+      contactUrl: "/en/free-marketing-review/",
       error: "I couldn't connect. Please try again, or use the contact form / WhatsApp +1 772-940-1928.",
       limited: "Too many messages in a row. Please wait a minute and try again.",
       thinking: "Typing…",
@@ -27,14 +27,14 @@
       launcher: "Pregúntale a nuestra IA",
       title: "Asistente de AAA Impressions",
       sub: "IA · responde al instante, 24/7",
-      hello: "¡Hola! Puedo responder preguntas sobre fichas técnicas, materiales de seguridad bilingües, marketing B2B y precios. ¿En qué estás trabajando?",
-      chips: ["¿Cuánto cuestan las fichas técnicas?", "¿Hacen señalización de seguridad bilingüe?", "¿Cómo pido una cotización?"],
+      hello: "Hola. Puedo responder preguntas sobre planes de marketing, anuncios, sitios web, documentos técnicos y precios. ¿En qué estás trabajando?",
+      chips: ["¿Qué incluyen los planes mensuales?", "¿Pueden manejar mis anuncios de Google?", "¿Cuánto cuestan las fichas técnicas?"],
       placeholder: "Escribe tu pregunta…",
       send: "Enviar",
       close: "Cerrar chat",
-      note: "Asistente de IA: puede equivocarse. Para cotizar, nuestro equipo te responde personalmente.",
-      contact: "Solicitar propuesta",
-      contactUrl: "/es/contacto/",
+      note: "Asistente de IA: puede equivocarse. Para cotizar, recibes una respuesta personal.",
+      contact: "Revisión de marketing gratis",
+      contactUrl: "/es/revision-de-marketing-gratis/",
       error: "No pude conectarme. Intenta de nuevo o usa el formulario / WhatsApp +1 772-940-1928.",
       limited: "Demasiados mensajes seguidos. Espera un minuto e intenta de nuevo.",
       thinking: "Escribiendo…",
@@ -92,6 +92,7 @@
   launcher.type = "button";
   launcher.setAttribute("aria-expanded", "false");
   launcher.setAttribute("aria-controls", "aaa-chat-panel");
+  launcher.setAttribute("aria-label", T.launcher);
   launcher.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16v11H8.8L4 19.2V4zm2 2v8.4L8 12.6h10V6H6z"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor"/><circle cx="12" cy="9.5" r="1.2" fill="currentColor"/><circle cx="15" cy="9.5" r="1.2" fill="currentColor"/></svg>';
   launcher.appendChild(el("span", "aaa-chat-launcher-label", T.launcher));
 
@@ -229,6 +230,30 @@
     input.style.height = "auto";
     input.style.height = Math.min(input.scrollHeight, 120) + "px";
   }
+
+  // Step aside while the button would sit on top of something people need to tap or type in,
+  // and while the mobile menu is open.
+  var KEEP_CLEAR = ".btn-primary,.btn-secondary,.btn-light,.textlink,button,input,select,textarea,label,summary,.cf-turnstile,.projects a,.band__actions a,.site-footer a";
+  var queued = false;
+  function yieldCheck() {
+    queued = false;
+    if (!panel.hidden) return;
+    var w = launcher.offsetWidth, h = launcher.offsetHeight, edge = parseFloat(getComputedStyle(root).right) || 12;
+    var right = document.documentElement.clientWidth - edge, bottom = window.innerHeight - edge;
+    var hit = [[.05, .05], [.5, .05], [.95, .05], [.05, .5], [.5, .5], [.95, .5], [.05, .95], [.5, .95], [.95, .95]].some(function (p) {
+      return document.elementsFromPoint(right - w * p[0], bottom - h * p[1]).some(function (n) {
+        return !root.contains(n) && n.closest(KEEP_CLEAR);
+      });
+    });
+    var menu = document.getElementById("mobileMenu");
+    root.classList.toggle("is-yield", hit || !!(menu && !menu.classList.contains("hidden")));
+  }
+  function queueCheck() { if (!queued) { queued = true; requestAnimationFrame(yieldCheck); } }
+  window.addEventListener("scroll", queueCheck, { passive: true });
+  window.addEventListener("resize", queueCheck);
+  document.addEventListener("click", queueCheck);
+  document.addEventListener("toggle", queueCheck, true);
+  queueCheck();
 
   launcher.addEventListener("click", function () { panel.hidden ? open() : close(); });
   closeBtn.addEventListener("click", close);

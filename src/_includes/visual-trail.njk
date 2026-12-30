@@ -1,0 +1,32 @@
+{# Hero illustration: one search, one page, one inquiry, joined by the brand ribbon. Not client data. #}
+{% set isEs = lang == "es" %}
+<figure class="trail">
+  <div class="trail__stage" aria-hidden="true">
+    <svg class="trail__ribbon" viewBox="0 0 560 600" preserveAspectRatio="none">
+      <polygon fill="#1238C9" points="40,60 520,150 520,235 40,145"/>
+      <polygon fill="#19B9F5" points="520,150 520,235 40,400 40,315"/>
+      <polygon fill="#6D3BEF" points="40,315 40,400 560,560 560,475"/>
+    </svg>
+    <div class="trail__sheet trail__search">
+      <div class="trail__query">{{ "reparación de techos vero beach" if isEs else "roof repair vero beach" }}</div>
+      <p class="trail__ad"><b>{{ "Patrocinado" if isEs else "Sponsored" }}</b> {{ "Tu empresa de techos" if isEs else "Your roofing company" }}</p>
+      <p class="trail__adtitle">{{ "Reparación de techos en Vero Beach" if isEs else "Roof Repair in Vero Beach" }}</p>
+      <p class="trail__adtext">{{ "Fugas, tejas y daños por tormenta. Pide tu estimado." if isEs else "Leaks, shingles and storm damage. Request an estimate." }}</p>
+    </div>
+    <div class="trail__sheet trail__page">
+      <div class="trail__pagehead"><span>{{ "Tu logo" if isEs else "Your logo" }}</span><span>{{ "Llamar" if isEs else "Call" }}</span></div>
+      <p class="trail__pagetitle">{{ "¿Tu techo gotea? Pide un estimado." if isEs else "Roof leaking? Get an estimate." }}</p>
+      <div class="trail__fields"><i>{{ "Nombre" if isEs else "Name" }}</i><i>{{ "Teléfono" if isEs else "Phone" }}</i></div>
+      <span class="trail__btn">{{ "Pedir estimado" if isEs else "Request estimate" }}</span>
+    </div>
+    <div class="trail__sheet trail__lead">
+      <p class="trail__leadtitle">{{ "Nueva solicitud de estimado" if isEs else "New estimate request" }}</p>
+      <dl>
+        <div><dt>{{ "Llegó por" if isEs else "Came from" }}</dt><dd>Google Ads</dd></div>
+        <div><dt>{{ "Buscó" if isEs else "Searched" }}</dt><dd>{{ "reparación de techos vero beach" if isEs else "roof repair vero beach" }}</dd></div>
+        <div><dt>{{ "Página" if isEs else "Page" }}</dt><dd>{{ "Reparación de techos" if isEs else "Roof repair" }}</dd></div>
+      </dl>
+    </div>
+  </div>
+  <figcaption>{{ "Una búsqueda, una página y una solicitud, conectadas para que sepas qué anuncio trajo el trabajo. Ejemplo ilustrativo." if isEs else "One search, one page, one request, connected so you know which ad brought in the job. Illustrative example." }}</figcaption>
+</figure>

@@ -1,0 +1,8 @@
+{# The AAA Method. Needs `m`: title, intro, steps [[name, text] x 3], loop. Used by the homepage and About. #}
+<div class="sec__head"><h2>{{ m.title }}</h2><p>{{ m.intro }}</p></div>
+<ol class="method__steps">
+  {% for s in m.steps %}
+  <li>{% set ribbonPart = loop.index %}{% include "aaa-ribbon.njk" %}<div><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></div></li>
+  {% endfor %}
+</ol>
+<p class="method__loop">{{ m.loop }}</p>

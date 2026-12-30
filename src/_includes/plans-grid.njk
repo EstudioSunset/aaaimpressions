@@ -1,0 +1,14 @@
+{# Three monthly plans side by side. Data: _data/plans.json #}
+{% set isEs = lang == "es" %}
+{% set reviewBase = "/es/revision-de-marketing-gratis/" if isEs else "/en/free-marketing-review/" %}
+<div class="plans" data-view-event="pricing_view" data-view-location="{{ page.url }}">
+  {% for p in plans.items %}
+  <article class="plan" aria-labelledby="plan-{{ p.id }}">
+    <h{{ planLevel or 3 }} id="plan-{{ p.id }}" class="plan__name">{{ p.name }}</h{{ planLevel or 3 }}>
+    <p class="plan__price"><strong>{{ p.price }}</strong> {{ "al mes" if isEs else "per month" }}</p>
+    <p class="plan__for">{{ p.for_es if isEs else p.for_en }}</p>
+    <ul class="plan__list">{% for f in (p.features_es if isEs else p.features_en) %}<li>{{ f }}</li>{% endfor %}</ul>
+    <a class="btn-secondary plan__cta" href="{{ reviewBase }}?plan={{ p.id }}" data-track="package_select" data-track-location="plans" data-track-plan="{{ p.id }}">{{ "Empezar con " + p.name if isEs else "Start with " + p.name }}</a>
+  </article>
+  {% endfor %}
+</div>

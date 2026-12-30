@@ -1,26 +1,88 @@
 {% set isEs = lang == "es" %}
 {% if isEs %}
-  {% set navItems = [["/es/servicios/","Marketing industrial"],["/es/soluciones/","Soluciones"],["/es/industrias/","Industrias"],["/es/blog/","Recursos"],["/es/sobre-nosotros/","Nosotros"],["/es/contacto/","Contacto"]] %}
+  {% set reviewUrl = "/es/revision-de-marketing-gratis/" %}
+  {% set menus = [
+    { label: "Servicios", base: "/es/servicios/", groups: [
+      { title: "Marketing", all: ["/es/servicios/","Ver todos los servicios"], links: [
+        ["/es/servicios/google-ads-treasure-coast/","Google Ads y Microsoft Ads"],
+        ["/es/servicios/publicidad-facebook-instagram-treasure-coast/","Anuncios en Facebook e Instagram"],
+        ["/es/servicios/diseno-web-treasure-coast/","Sitios web y landing pages"],
+        ["/es/servicios/optimizacion-de-conversiones/","Conversiones y analítica"],
+        ["/es/servicios/manejo-redes-sociales-treasure-coast/","Redes sociales y contenido"],
+        ["/es/servicios/marketing-ecommerce/","E-commerce y automatización"]] },
+      { title: "Documentación y especialidades", all: ["/es/soluciones/","Ver todas las especialidades"], links: [
+        ["/es/soluciones/fichas-tecnicas/","Fichas técnicas"],
+        ["/es/soluciones/seguridad-capacitacion-bilingue/","Seguridad y señalización"],
+        ["/es/soluciones/traduccion-tecnica/","Traducción técnica"],
+        ["/es/soluciones/contenido-de-producto/","Contenido de producto"],
+        ["/es/soluciones/jingles-en-espanol/","Jingles y audio en español"],
+        ["/es/soluciones/automatizacion-ia/","Automatización con IA"]] }
+    ] },
+    { label: "Industrias", base: "/es/industrias/", groups: [
+      { title: "Negocios locales", links: [
+        ["/es/industrias/marketing-para-contratistas/","Contratistas y servicios del hogar"]] },
+      { title: "Industria y B2B", all: ["/es/industrias/","Ver todas las industrias"], links: [
+        ["/es/industrias/marketing-para-fabricantes/","Fabricantes y distribuidores"],
+        ["/es/industrias/materiales-de-construccion/","Materiales de construcción"],
+        ["/es/industrias/electrico-hvac/","Suministro eléctrico y HVAC"],
+        ["/es/industrias/plomeria-piscinas/","Suministro de plomería y piscinas"],
+        ["/es/industrias/bodegas-logistica/","Bodegas y logística"]] }
+    ] }
+  ] %}
+  {% set plain = [["/es/casos-de-estudio/","Trabajos"],["/es/paquetes/","Precios"],["/es/sobre-nosotros/","Nosotros"],["/es/contacto/","Contacto"]] %}
 {% else %}
-  {% set navItems = [["/en/services/","Industrial Marketing"],["/en/solutions/","Solutions"],["/en/industries/","Industries"],["/en/blog/","Resources"],["/en/about/","About"],["/en/contact/","Contact"]] %}
+  {% set reviewUrl = "/en/free-marketing-review/" %}
+  {% set menus = [
+    { label: "Services", base: "/en/services/", groups: [
+      { title: "Marketing", all: ["/en/services/","See all services"], links: [
+        ["/en/services/google-ads-treasure-coast/","Google and Microsoft Ads"],
+        ["/en/services/facebook-instagram-ads-treasure-coast/","Facebook and Instagram Ads"],
+        ["/en/services/web-design-treasure-coast/","Websites and landing pages"],
+        ["/en/services/conversion-rate-optimization/","Conversion and analytics"],
+        ["/en/services/social-media-management-treasure-coast/","Social media and creative"],
+        ["/en/services/ecommerce-marketing/","E-commerce and automation"]] },
+      { title: "Documentation and specialties", all: ["/en/solutions/","See all specialties"], links: [
+        ["/en/solutions/spec-sheets/","Spec sheets"],
+        ["/en/solutions/bilingual-safety-training/","Safety materials and signs"],
+        ["/en/solutions/technical-translation/","Technical translation"],
+        ["/en/solutions/product-content/","Product content"],
+        ["/en/solutions/spanish-jingles/","Spanish jingles and audio"],
+        ["/en/solutions/ai-automation/","AI automation"]] }
+    ] },
+    { label: "Industries", base: "/en/industries/", groups: [
+      { title: "Local businesses", links: [
+        ["/en/industries/contractor-marketing/","Contractors and home services"]] },
+      { title: "Industrial and B2B", all: ["/en/industries/","See all industries"], links: [
+        ["/en/industries/manufacturing-marketing/","Manufacturers and distributors"],
+        ["/en/industries/building-materials/","Building materials"],
+        ["/en/industries/electrical-hvac/","Electrical and HVAC supply"],
+        ["/en/industries/plumbing-pool-supply/","Plumbing and pool supply"],
+        ["/en/industries/warehousing-logistics/","Warehousing and logistics"]] }
+    ] }
+  ] %}
+  {% set plain = [["/en/case-studies/","Work"],["/en/packages/","Pricing"],["/en/about/","About"],["/en/contact/","Contact"]] %}
 {% endif %}
-{% set proposalUrl = "/es/contacto/" if isEs else "/en/contact/" %}
+{% set reviewLabel = "Revisión gratis" if isEs else "Free Marketing Review" %}
 
-<!-- ── Topbar ── -->
-<div class="site-topbar" role="banner" aria-label="{{ 'Información del sitio' if isEs else 'Site info' }}">
+{% macro menuPanel(m, url) %}
+  {% for g in m.groups %}
+  <div class="menu-group">
+    <p class="menu-group__title">{{ g.title }}</p>
+    <ul>
+      {% for l in g.links %}<li><a href="{{ l[0] }}"{% if url == l[0] %} aria-current="page"{% endif %}>{{ l[1] }}</a></li>{% endfor %}
+      {% if g.all %}<li><a class="menu-group__all" href="{{ g.all[0] }}"{% if url == g.all[0] %} aria-current="page"{% endif %}>{{ g.all[1] }}</a></li>{% endif %}
+    </ul>
+  </div>
+  {% endfor %}
+{% endmacro %}
+
+<div class="site-topbar">
   <div class="site-topbar-inner">
     <div class="site-topbar-left">
-      <span class="site-topbar-item">
-        <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-        Treasure Coast, FL
-      </span>
-      <span class="site-topbar-sep" aria-hidden="true"></span>
-      <span class="site-topbar-item is-secondary">{{ "Servicio remoto en EE.UU. · Inglés y español" if isEs else "Remote across the US · English & Spanish" }}</span>
+      <span class="site-topbar-item">Vero Beach, FL</span>
+      <span class="site-topbar-item is-secondary">{{ "Treasure Coast y todo EE.UU. En inglés y español." if isEs else "Treasure Coast and nationwide. English and Spanish." }}</span>
     </div>
-    <a href="tel:{{ site.phoneRaw }}" class="site-topbar-phone">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02z"/></svg>
-      {{ site.phone }}
-    </a>
+    <a href="tel:{{ site.phoneRaw }}" class="site-topbar-phone">{{ "Llama al" if isEs else "Call" }} {{ site.phone }}</a>
   </div>
 </div>
 
@@ -32,35 +94,47 @@
         <img src="/assets/img/aaa-impressions-logo.webp" alt="AAA Impressions" width="145" height="48" class="h-11 xl:h-12 w-auto">
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5" aria-label="{{ 'Navegación principal' if isEs else 'Main navigation' }}">
-        {% for item in navItems %}<a class="nav-link{{ ' active' if page.url.startsWith(item[0]) }}" href="{{ item[0] }}">{{ item[1] }}</a>
+      <nav class="hidden lg:flex items-center gap-6" aria-label="{{ 'Navegación principal' if isEs else 'Main navigation' }}">
+        {% for m in menus %}
+        <details class="nav-menu" data-nav-menu>
+          <summary class="nav-link{{ ' active' if page.url.startsWith(m.base) }}">{{ m.label }}</summary>
+          <div class="nav-menu__panel">{{ menuPanel(m, page.url) }}</div>
+        </details>
+        {% endfor %}
+        {% for l in plain %}<a class="nav-link{{ ' active' if page.url.startsWith(l[0]) }}" href="{{ l[0] }}"{% if page.url == l[0] %} aria-current="page"{% endif %}>{{ l[1] }}</a>
         {% endfor %}
       </nav>
 
       <div class="flex items-center gap-3">
         {% if hreflangEs or hreflangEn %}
-        <div class="flex items-center border border-gray-200 bg-white overflow-hidden text-xs font-semibold">
-          {% if hreflangEs %}<a href="{{ hreflangEs }}" class="lang-btn px-3 py-1.5 {{ 'active' if isEs else 'text-gray-500 hover:text-gray-700' }}" hreflang="es" aria-label="Versión en español">ES</a>{% endif %}
-          {% if hreflangEn %}<a href="{{ hreflangEn }}" class="lang-btn px-3 py-1.5 {{ 'active' if not isEs else 'text-gray-500 hover:text-gray-700' }}" hreflang="en" aria-label="English version">EN</a>{% endif %}
+        <div class="lang-switch" role="group" aria-label="{{ 'Idioma' if isEs else 'Language' }}">
+          {% if hreflangEn %}<a href="{{ hreflangEn }}" class="lang-btn{{ ' active' if not isEs }}" hreflang="en" lang="en" aria-label="EN, English"{% if not isEs %} aria-current="true"{% endif %}>EN</a>{% endif %}
+          {% if hreflangEs %}<a href="{{ hreflangEs }}" class="lang-btn{{ ' active' if isEs }}" hreflang="es" lang="es" aria-label="ES, Español"{% if isEs %} aria-current="true"{% endif %}>ES</a>{% endif %}
         </div>
         {% endif %}
 
-        <a href="{{ proposalUrl }}" class="nav-cta hidden sm:inline-flex">{{ "Solicitar propuesta" if isEs else "Request a proposal" }}</a>
+        <a href="{{ reviewUrl }}" class="nav-cta" data-track="marketing_review_click" data-track-location="header">{{ reviewLabel }}</a>
 
-        <button id="menuBtn" class="lg:hidden p-2 border border-gray-200 bg-white hover:bg-gray-50 transition"
-                aria-label="{{ 'Abrir menú' if isEs else 'Open menu' }}" aria-expanded="false" aria-controls="mobileMenu">
-          <svg id="iconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg id="iconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button id="menuBtn" type="button" class="menu-btn lg:hidden"
+                aria-label="{{ 'Abrir menú' if isEs else 'Open menu' }}" data-label-open="{{ 'Abrir menú' if isEs else 'Open menu' }}" data-label-close="{{ 'Cerrar menú' if isEs else 'Close menu' }}" aria-expanded="false" aria-controls="mobileMenu">
+          <svg id="iconOpen" width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="iconClose" class="hidden" width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
 
-    <div id="mobileMenu" class="hidden lg:hidden pb-4">
-      <nav class="border border-gray-100 bg-white p-3 grid gap-1" aria-label="{{ 'Menú móvil' if isEs else 'Mobile menu' }}">
-        {% for item in navItems %}<a class="px-4 py-2.5 hover:bg-gray-50 font-medium transition" href="{{ item[0] }}">{{ item[1] }}</a>
+    <div id="mobileMenu" class="hidden lg:hidden mobile-menu">
+      <nav aria-label="{{ 'Menú móvil' if isEs else 'Mobile menu' }}">
+        <a class="mobile-menu__cta" href="{{ reviewUrl }}" data-track="marketing_review_click" data-track-location="mobile_menu">{{ "Pedir mi revisión de marketing gratis" if isEs else "Get my free marketing review" }}</a>
+        <a class="mobile-menu__link" href="{{ '/es/' if isEs else '/en/' }}">{{ "Inicio" if isEs else "Home" }}</a>
+        {% for m in menus %}
+        <details class="mobile-menu__group">
+          <summary class="mobile-menu__link">{{ m.label }}</summary>
+          <div class="mobile-menu__panel">{{ menuPanel(m, page.url) }}</div>
+        </details>
         {% endfor %}
-        <a class="nav-cta mt-2 justify-center" href="{{ proposalUrl }}">{{ "Solicitar propuesta" if isEs else "Request a proposal" }}</a>
-        <a class="px-4 py-2.5 text-center font-medium" href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp {{ site.phone }}</a>
+        {% for l in plain %}<a class="mobile-menu__link" href="{{ l[0] }}">{{ l[1] }}</a>{% endfor %}
+        <a class="mobile-menu__link" href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp {{ site.phone }}</a>
       </nav>
     </div>
   </div>

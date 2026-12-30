@@ -1,0 +1,9 @@
+{
+  "_howto": "Founder photo: save a portrait (4:5, at least 900 x 1125 px, WebP) in assets/img/, then set photo, alt_en and alt_es. While photo is empty the site shows a brand panel instead. name is optional: leave it empty to keep the name off the site.",
+  "name": "",
+  "photo": "",
+  "width": 900,
+  "height": 1125,
+  "alt_en": "",
+  "alt_es": ""
+}

@@ -1,0 +1,6 @@
+{# Founder copy. Needs `f`: title, paragraphs, path, pathLabel, facts, more (optional link label). Used by the homepage and About. #}
+<h2>{{ f.title }}</h2>
+{% for p in f.paragraphs %}<p>{{ p }}</p>{% endfor %}
+<ol class="path" aria-label="{{ f.pathLabel }}">{% for s in f.path %}<li>{{ s }}</li>{% endfor %}</ol>
+<ul class="h-founder__facts">{% for x in f.facts %}<li><strong>{{ x[0] }}</strong> {{ x[1] }}</li>{% endfor %}</ul>
+{% if f.more %}<a class="textlink" href="{{ '/es/sobre-nosotros/' if lang == 'es' else '/en/about/' }}">{{ f.more }}</a>{% endif %}

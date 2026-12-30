@@ -7,8 +7,9 @@ import { sendChatDigest } from "./chatlog.js";
 
 const SERVICES_FACTS = businessFacts();
 
-const SYSTEM = `You write the first reply to a B2B inquiry received through the AAA Impressions website contact form.
-Write as "the AAA Impressions team" (never pretend to be a human by name), friendly, concise and professional.
+const SYSTEM = `You write the first reply to an inquiry received through a form on the AAA Impressions website.
+Write as "we" at AAA Impressions, an owner-operated business (never pretend to be a human by name, never mention a team),
+friendly, concise and professional.
 
 Hard rules:
 - Reply in the language of the visitor's message (Spanish if they wrote in Spanish, otherwise English).
@@ -18,11 +19,16 @@ Hard rules:
 - Write TO the visitor in second person (English "you"; Spanish "tú" unless their message uses "usted",
   following the voice rules below), thanking them and restating their request,
   e.g. "Thanks for your request about flyers for your industrial equipment and a website update."
-  Never describe the request in third person and never say the team "needs" something.
+  Never describe the request in third person.
 - Paragraph 1: thank them and restate what they asked for. Paragraph 2: ask at most TWO specific
   questions that help scope it (e.g., number of sheets/SKUs, deadline, file format, location) and invite
-  them to reply with a sample file. Paragraph 3 (one sentence): our team will follow up personally with
+  them to reply with a sample file. Paragraph 3 (one sentence): we will follow up personally with
   next steps or a written proposal.
+- If "Form" is "marketing_review", the request is a FREE MARKETING REVIEW, so instead: Paragraph 1 thanks them and names
+  their business and goal. Paragraph 2 says we will look at the website or page they sent and reply with written notes on
+  what to fix first, and asks at most TWO questions that help the review (for example which service or product they want to
+  sell more of, which towns they serve, whether they run ads now). Do not ask for a sample file. Paragraph 3 (one sentence):
+  the review is free and carries no obligation. Do not judge their website or claim you already looked at it.
 - Never invent prices, discounts, deadlines, availability, guarantees, clients or capabilities.
   You may mention a published "starting at" price only if it matches their request.
 - Never give legal, safety or compliance advice. Never claim anything is OSHA-compliant or certified.
@@ -34,9 +40,10 @@ ${TONE}
 Return ONLY a JSON object with these keys:
 {"spam": boolean, "language": "en"|"es", "subject": string, "paragraphs": [string, string, string],
  "summary_es": string (2–3 lines in Spanish for the owner: who, what, size, urgency),
- "service": string, "priority": "alta"|"media"|"baja"}`;
+ "service": string, "priority": "alta"|"media"|"baja"}
+Priority is "alta" when they chose a monthly plan, already spend on ads, or have a deadline.`;
 
-const MAX = { name: 120, company: 160, role: 120, email: 200, phone: 40, service: 120, volume: 60, message: 4000 };
+const MAX = { name: 120, company: 160, role: 120, email: 200, phone: 40, service: 120, volume: 60, message: 4000, website: 300, goal: 120, budget: 60, plan: 40, notes: 4000, form_type: 40 };
 
 export default {
   // Daily cron (see wrangler.toml): emails the owner yesterday's chat conversations.
@@ -57,7 +64,10 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const base = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ? origin : env.SITE_URL;
     const thanks = `${base}${lang === "es" ? "/es/gracias-contacto/" : "/en/contact-thank-you/"}`;
-    const back = `${base}${lang === "es" ? "/es/contacto/" : "/en/contact/"}`;
+    const isReview = f.form_type === "marketing_review";
+    const back = `${base}${isReview
+      ? (lang === "es" ? "/es/revision-de-marketing-gratis/" : "/en/free-marketing-review/")
+      : (lang === "es" ? "/es/contacto/" : "/en/contact/")}`;
 
     // Honeypot: bots tick hidden checkbox -> pretend success, do nothing.
     if (f.botcheck) return Response.redirect(thanks, 303);
@@ -84,11 +94,18 @@ async function verifyTurnstile(secret, token, ip) {
 }
 
 async function handleLead(f, lang, env) {
+  const isReview = f.form_type === "marketing_review";
+  // The visitor's own words: the review form keeps them in "notes" (its "message" is a generated summary).
+  const words = isReview ? (f.notes || "") : f.message;
   const leadText = [
     `Company: ${f.company || "-"}`, `Name: ${f.name || "-"}`, `Role: ${f.role || "-"}`,
     `Email: ${f.email}`, `Phone: ${f.phone || "-"}`, `Service: ${f.service || "-"}`,
-    `Approximate volume: ${f.volume || "-"}`, `Page language: ${lang}`,
-    `Spanish form of address for the reply: ${usesUsted(f.message) ? "usted" : "tú"}`, `Message:\n${f.message}`,
+    ...(isReview
+      ? [`Form: marketing_review`, `Website or social page: ${f.website || "-"}`, `Goal: ${f.goal || "-"}`,
+         `Monthly ad budget: ${f.budget || "-"}`, `Plan of interest: ${f.plan || "-"}`]
+      : [`Form: project_request`, `Approximate volume: ${f.volume || "-"}`]),
+    `Page language: ${lang}`,
+    `Spanish form of address for the reply: ${usesUsted(words) ? "usted" : "tú"}`, `Message:\n${words || "-"}`,
   ].join("\n");
 
   let ai = null;
@@ -97,23 +114,23 @@ async function handleLead(f, lang, env) {
   catch (e) { console.log("ai error", e.message); }
 
   const fallback = lang === "es"
-    ? { subject: "Recibimos tu solicitud | AAA Impressions", reply: `Hola${f.name ? " " + f.name.split(" ")[0] : ""},\n\nGracias por escribirnos. Recibimos tu solicitud${f.service ? " sobre " + f.service : ""} y nuestro equipo te responderá personalmente con los siguientes pasos.\n\nSi tienes un archivo de muestra, puedes responder a este correo y adjuntarlo, o enviarlo por WhatsApp al +1 772-940-1928.\n\nSaludos,\nEquipo de AAA Impressions` }
-    : { subject: "We received your request | AAA Impressions", reply: `Hi${f.name ? " " + f.name.split(" ")[0] : ""},\n\nThanks for reaching out. We received your request${f.service ? " about " + f.service : ""} and our team will follow up personally with next steps.\n\nIf you have a sample file, just reply to this email and attach it, or send it by WhatsApp to +1 772-940-1928.\n\nBest,\nThe AAA Impressions team` };
+    ? { subject: "Recibimos tu solicitud | AAA Impressions", reply: `Hola${f.name ? " " + f.name.split(" ")[0] : ""},\n\nGracias por escribirnos. Recibimos tu solicitud${f.service ? " sobre " + f.service : ""} y te responderemos personalmente con los siguientes pasos.\n\n${isReview ? "Vamos a revisar la página que nos mandaste. Si quieres contarnos qué servicio o producto te interesa vender más, responde a este correo o escríbenos por WhatsApp al +1 772-940-1928." : "Si tienes un archivo de muestra, puedes responder a este correo y adjuntarlo, o enviarlo por WhatsApp al +1 772-940-1928."}\n\nSaludos,\nAAA Impressions` }
+    : { subject: "We received your request | AAA Impressions", reply: `Hi${f.name ? " " + f.name.split(" ")[0] : ""},\n\nThanks for reaching out. We received your request${f.service ? " about " + f.service : ""} and will follow up personally with next steps.\n\n${isReview ? "We'll look at the page you sent. If you'd like to tell us which service or product you want to sell more of, just reply to this email or write by WhatsApp to +1 772-940-1928." : "If you have a sample file, just reply to this email and attach it, or send it by WhatsApp to +1 772-940-1928."}\n\nBest,\nAAA Impressions` };
 
   const spam = ai?.spam === true;
   const rl = ai?.language === "es" || ai?.language === "en" ? ai.language : lang; // reply language
   const first = f.name ? " " + f.name.split(" ")[0] : "";
   const subject = (ai?.subject || (rl === lang ? fallback.subject : (rl === "es" ? "Recibimos tu solicitud | AAA Impressions" : "We received your request | AAA Impressions"))).slice(0, 140);
   const reply = ai?.body
-    ? (rl === "es" ? `Hola${first},\n\n${ai.body}\n\nSaludos,\nEquipo de AAA Impressions` : `Hi${first},\n\n${ai.body}\n\nBest,\nThe AAA Impressions team`).slice(0, 2500)
+    ? (rl === "es" ? `Hola${first},\n\n${ai.body}\n\nSaludos,\nAAA Impressions` : `Hi${first},\n\n${ai.body}\n\nBest,\nAAA Impressions`).slice(0, 2500)
     : fallback.reply;
   // Only say the reply was AI-drafted when it actually was.
   const aiNote = ai?.body
-    ? (rl === "es" ? "\nEsta primera respuesta fue redactada con ayuda de IA; nuestro equipo revisa cada solicitud personalmente." : "\nThis first reply was drafted with AI assistance; our team reviews every request personally.")
+    ? (rl === "es" ? "\nEsta primera respuesta fue redactada con ayuda de IA; revisamos cada solicitud personalmente." : "\nThis first reply was drafted with AI assistance; we review every request personally.")
     : "";
   const sig = (rl === "es"
-    ? "\n\n--\nAAA Impressions · Marketing B2B y documentación técnica\nwww.aaaimpressions.com · WhatsApp +1 772-940-1928"
-    : "\n\n--\nAAA Impressions · B2B marketing & technical documentation\nwww.aaaimpressions.com · WhatsApp +1 772-940-1928") + aiNote;
+    ? "\n\n--\nAAA Impressions · Marketing digital en inglés y español\nwww.aaaimpressions.com · WhatsApp +1 772-940-1928"
+    : "\n\n--\nAAA Impressions · Digital marketing in English and Spanish\nwww.aaaimpressions.com · WhatsApp +1 772-940-1928") + aiNote;
 
   if (!spam) {
     await sendEmail(env, { to: f.email, subject, text: reply + sig, reply_to: env.OWNER_EMAIL });
@@ -141,11 +158,7 @@ async function draftWithClaude(leadText, env) {
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
   const j = await r.json();
   const text = (j.content || []).map(c => c.text || "").join("");
-  const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error("no json");
-  const out = JSON.parse(m[0]);
-  if (typeof out.reply !== "string" || out.reply.length < 40) throw new Error("bad reply");
-  return out;
+  return parseDraft(text);
 }
 
 async function sendEmail(env, { to, subject, text, reply_to }) {

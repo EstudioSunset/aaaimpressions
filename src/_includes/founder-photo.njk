@@ -1,0 +1,12 @@
+{# Shows the founder photo when _data/founder.json has one; otherwise a brand panel. Never use a stock or generated portrait here. #}
+{% set isEs = lang == "es" %}
+<div class="founder-photo">
+  {% if founder.photo %}
+  <img src="{{ founder.photo }}" alt="{{ founder.alt_es if isEs else founder.alt_en }}" width="{{ founder.width }}" height="{{ founder.height }}" loading="lazy" decoding="async">
+  {% else %}
+  <div class="founder-photo__panel">
+    <div class="founder-photo__mark">{% for n in [1,2,3] %}{% set ribbonPart = n %}{% include "aaa-ribbon.njk" %}{% endfor %}</div>
+    <p>{{ "Trato directo, sin intermediarios" if isEs else "Owner-operated" }}<br>Vero Beach, Florida</p>
+  </div>
+  {% endif %}
+</div>

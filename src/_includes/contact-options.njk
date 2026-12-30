@@ -1,0 +1,6 @@
+{% set isEs = lang == "es" %}
+<ul>
+  <li><a href="tel:{{ site.phoneRaw }}">{{ site.phone }}</a><br>{{ "Llamadas y textos, en español o inglés." if isEs else "Calls and texts, in English or Spanish." }}</li>
+  <li><a href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>{{ "La forma más rápida de mandar una foto o un archivo." if isEs else "The fastest way to send a photo or a file." }}</li>
+  <li><a href="mailto:{{ site.email }}" style="font-size:16px;letter-spacing:-.01em">{{ site.email }}</a></li>
+</ul>

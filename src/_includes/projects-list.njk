@@ -1,0 +1,11 @@
+{# One-time projects with starting prices. Data: _data/plans.json #}
+{% set isEs = lang == "es" %}
+{% set contactBase = "/es/contacto/" if isEs else "/en/contact/" %}
+<ul class="projects">
+  {% for p in plans.projects %}
+  <li><a href="{{ contactBase }}?service={{ p.slug }}" data-track="service_interest" data-track-location="projects" data-track-service="{{ p.slug }}">
+    <span>{{ p.es if isEs else p.en }}</span>
+    <span class="projects__price">{% if p.price %}{{ "desde" if isEs else "from" }} {{ p.price }}{% if p.unit_en %} {{ p.unit_es if isEs else p.unit_en }}{% endif %}{% else %}{{ "a cotizar" if isEs else "custom quote" }}{% endif %}</span>
+  </a></li>
+  {% endfor %}
+</ul>

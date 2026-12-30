@@ -1,0 +1,23 @@
+{
+  "_howto": "Real results only. A case is published when status is \"published\" AND verified is true. Drafts never reach the site. Fill metrics only with numbers from verified analytics and note the source and period. type: b2b | ecommerce | search-ads | meta-ads | website | organic-social | automation. metrics: [{ value, label_en, label_es }]. actions: [[\"title\", \"text\"]].",
+  "items": [
+    {
+      "slug": "rapscore-mx",
+      "status": "draft",
+      "verified": false,
+      "type": "organic-social",
+      "relationship_en": "Personal project",
+      "relationship_es": "Proyecto propio",
+      "name": "RapScore MX",
+      "title_en": "RapScore MX: growing a digital media project without paid ads",
+      "title_es": "RapScore MX: crecimiento orgánico de un medio digital",
+      "summary_en": "", "summary_es": "",
+      "situation_en": "", "situation_es": "",
+      "actions_en": [], "actions_es": [],
+      "metrics": [],
+      "period_en": "", "period_es": "",
+      "source_en": "", "source_es": "",
+      "image": "", "image_alt_en": "", "image_alt_es": "", "image_width": 1600, "image_height": 1200
+    }
+  ]
+}

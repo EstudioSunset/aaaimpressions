@@ -2,10 +2,23 @@
 layout: "base.njk"
 ---
 {% set isEs = lang == "es" %}
-{% set proposalUrl = "/es/contacto/" if isEs else "/en/contact/" %}
+{# Marketing pages set `goal` and lead to the free review. Documentation pages lead to the contact form with their service preselected. #}
+{% set contactUrl = "/es/contacto/" if isEs else "/en/contact/" %}
+{% set reviewUrl = "/es/revision-de-marketing-gratis/" if isEs else "/en/free-marketing-review/" %}
+{% set serviceSlug = "" %}
+{% for sv in inquiry.services %}{% if page.url in sv.urls %}{% set serviceSlug = sv.slug %}{% endif %}{% endfor %}
+{% if goal %}
+  {% set proposalUrl = reviewUrl + "?goal=" + goal %}
+  {% set proposalLabel = "Pedir mi revisión gratis" if isEs else "Get my free marketing review" %}
+  {% set proposalEvent = "marketing_review_click" %}
+{% else %}
+  {% set proposalUrl = contactUrl + ("?service=" + serviceSlug if serviceSlug else "") %}
+  {% set proposalLabel = "Solicitar propuesta" if isEs else "Request a proposal" %}
+  {% set proposalEvent = "service_interest" %}
+{% endif %}
 
 {% if breadcrumb %}
-<nav class="breadcrumb pt-24 pb-4 bg-white border-b border-gray-100" aria-label="{{ 'Ruta' if isEs else 'Breadcrumb' }}">
+<nav class="breadcrumb pt-24 pb-4 bg-white" aria-label="{{ 'Ruta' if isEs else 'Breadcrumb' }}">
   <div class="mx-auto max-w-6xl px-5">
     <ol class="flex flex-wrap items-center gap-2 text-xs text-gray-500">
       <li><a href="{{ '/es/' if isEs else '/en/' }}" class="hover:underline">{{ "Inicio" if isEs else "Home" }}</a></li>
@@ -17,18 +30,16 @@ layout: "base.njk"
 
 <!-- HERO -->
 <section class="hero-b2b {{ 'py-16 lg:py-24' if breadcrumb else 'pt-32 pb-16 lg:pb-24' }}">
-{% include "hero-shapes.njk" %}
   <div class="mx-auto max-w-6xl px-5{{ ' grid lg:grid-cols-2 gap-12 lg:gap-16 items-center' if hero.visual }}">
     <div class="max-w-3xl{{ ' hero-copy' if hero.animation }}">
       {% if hero.animation %}{% include "hero-factory.njk" %}{% endif %}
-      <span class="accent-line"></span>
       {% if hero.eyebrow %}<p class="text-xs font-semibold tracking-[0.18em] uppercase mb-4">{{ hero.eyebrow }}</p>{% endif %}
       <h1 class="text-4xl sm:text-5xl mb-6 leading-tight">{{ hero.title | safe }}</h1>
       {% if hero.lede %}<p class="text-xl leading-relaxed mb-8">{{ hero.lede | safe }}</p>{% endif %}
-      {% if hero.price %}<p class="text-sm mb-8" style="font-family:var(--mono)">{{ hero.price }}</p>{% endif %}
+      {% if hero.price %}<p class="hero-price">{{ hero.price }}</p>{% endif %}
       {% if not hero.noCta %}<div class="flex flex-col sm:flex-row gap-4">
-        <a href="{{ hero.cta1.url or proposalUrl }}" class="btn-primary justify-center">{{ hero.cta1.label or ("Solicitar propuesta" if isEs else "Request a proposal") }} →</a>
-        {% if hero.cta2 %}<a href="{{ hero.cta2.url }}" class="btn-secondary justify-center">{{ hero.cta2.label }}</a>{% endif %}
+        <a href="{{ hero.cta1.url or proposalUrl }}" class="btn-primary"{% if not hero.cta1 %} data-track="{{ proposalEvent }}" data-track-location="page_hero"{% if serviceSlug %} data-track-service="{{ serviceSlug }}"{% endif %}{% endif %}>{{ hero.cta1.label or proposalLabel }}</a>
+        {% if hero.cta2 %}<a href="{{ hero.cta2.url + ('?service=' + serviceSlug if serviceSlug and hero.cta2.url == contactUrl else '') }}" class="btn-secondary">{{ hero.cta2.label }}</a>{% endif %}
       </div>{% endif %}
       {% if hero.note %}<p class="text-sm mt-6">{{ hero.note | safe }}</p>{% endif %}
     </div>
@@ -43,7 +54,6 @@ layout: "base.njk"
 <section class="py-20 lg:py-24" style="{{ bg }}">
   <div class="mx-auto max-w-6xl px-5">
     <div class="max-w-3xl mb-12">
-      <span class="accent-line"></span>
       {% if s.eyebrow %}<p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3">{{ s.eyebrow }}</p>{% endif %}
       <h2 class="text-3xl sm:text-4xl mb-4">{{ s.title | safe }}</h2>
       {% if s.intro %}<p class="text-lg text-gray-500 leading-relaxed">{{ s.intro | safe }}</p>{% endif %}
@@ -62,7 +72,7 @@ layout: "base.njk"
       {% if s.closer %}
       <div class="b2b-card band-b2b">
         <h3 class="text-xl mb-4">{{ s.closer.title }}</h3>
-        <a href="{{ s.closer.url or proposalUrl }}" class="btn-primary justify-center mt-auto">{{ s.closer.label }}</a>
+        <a href="{{ s.closer.url or proposalUrl }}" class="btn-primary mt-auto">{{ s.closer.label | replace(" →", "") }}</a>
       </div>
       {% endif %}
     </div>
@@ -70,10 +80,9 @@ layout: "base.njk"
 </section>
 
 {% elif s.type == "list" %}
-<section class="py-20 lg:py-24" style="{{ bg }}">
+<section class="py-20 lg:py-24"{% if s.id %} id="{{ s.id }}"{% endif %} style="{{ bg }}">
   <div class="mx-auto max-w-6xl px-5 grid lg:grid-cols-5 gap-12">
     <div class="lg:col-span-2">
-      <span class="accent-line"></span>
       {% if s.eyebrow %}<p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3">{{ s.eyebrow }}</p>{% endif %}
       <h2 class="text-3xl sm:text-4xl mb-4">{{ s.title | safe }}</h2>
       {% if s.intro %}<p class="text-lg text-gray-500 leading-relaxed">{{ s.intro | safe }}</p>{% endif %}
@@ -93,7 +102,6 @@ layout: "base.njk"
 <section class="py-20 lg:py-24" style="{{ bg }}">
   <div class="mx-auto max-w-6xl px-5 grid lg:grid-cols-2 gap-12 lg:gap-16">
     <div>
-      <span class="accent-line"></span>
       {% if s.eyebrow %}<p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3">{{ s.eyebrow }}</p>{% endif %}
       <h2 class="text-3xl sm:text-4xl mb-6">{{ s.title | safe }}</h2>
       {% for p in s.paragraphs %}<p class="text-gray-500 leading-relaxed mb-5">{{ p | safe }}</p>{% endfor %}
@@ -113,7 +121,6 @@ layout: "base.njk"
 <section class="py-20 lg:py-24" style="{{ bg }}">
   <div class="mx-auto max-w-6xl px-5">
     <div class="max-w-3xl mb-12">
-      <span class="accent-line"></span>
       {% if s.eyebrow %}<p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3">{{ s.eyebrow }}</p>{% endif %}
       <h2 class="text-3xl sm:text-4xl">{{ s.title | safe }}</h2>
     </div>
@@ -133,7 +140,6 @@ layout: "base.njk"
 <section class="py-20 lg:py-24" style="{{ bg }}">
   <div class="mx-auto max-w-6xl px-5">
     <div class="max-w-3xl mb-10">
-      <span class="accent-line"></span>
       {% if s.eyebrow %}<p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3">{{ s.eyebrow }}</p>{% endif %}
       <h2 class="text-3xl sm:text-4xl mb-4">{{ s.title | safe }}</h2>
       {% if s.intro %}<p class="text-lg text-gray-500 leading-relaxed">{{ s.intro | safe }}</p>{% endif %}
@@ -157,7 +163,6 @@ layout: "base.njk"
 <section class="py-20 lg:py-24" style="{{ bg }}" id="{{ s.id or 'examples' }}">
   <div class="mx-auto max-w-6xl px-5">
     <div class="max-w-3xl mb-10">
-      <span class="accent-line"></span>
       {% if s.eyebrow %}<p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3">{{ s.eyebrow }}</p>{% endif %}
       <h2 class="text-3xl sm:text-4xl mb-4">{{ s.title | safe }}</h2>
       {% if s.intro %}<p class="text-lg text-gray-500 leading-relaxed">{{ s.intro | safe }}</p>{% endif %}
@@ -168,10 +173,10 @@ layout: "base.njk"
       {% for it in portfolio.items %}{% if it.show and (not s.limit or loop.index <= s.limit) %}
       <figure class="b2b-gallery m-0">
         {% if it.img %}{% set imageAlt = (it.alt_es if isEs else it.alt_en) or (it.es if isEs else it.en) %}
-        <img src="{{ it.img }}" alt="{{ imageAlt | escape }}"
+        <a href="{{ it.img }}" target="_blank" rel="noopener" data-track="portfolio_interaction" data-track-location="gallery" data-track-item="{{ it.cat }}"><img src="{{ it.img }}" alt="{{ imageAlt | escape }}"
           {% if it.width and it.height %}width="{{ it.width }}" height="{{ it.height }}"{% endif %}
           {% if it.srcset %}srcset="{{ it.srcset }}" sizes="(min-width: 1152px) 355px, (min-width: 1024px) calc((100vw - 88px) / 3), (min-width: 640px) calc((100vw - 64px) / 2), calc(100vw - 40px)"{% endif %}
-          loading="lazy" decoding="async" class="b2b-gallery__img">
+          loading="lazy" decoding="async" class="b2b-gallery__img"></a>
         {% else %}<div class="b2b-gallery__ph" aria-hidden="true"><span>{{ it.es if isEs else it.en }}</span></div>{% endif %}
         <figcaption><strong>{{ it.es if isEs else it.en }}</strong><span>{{ it.note_es if isEs else it.note_en }}</span></figcaption>
       </figure>
@@ -182,22 +187,50 @@ layout: "base.njk"
 </section>
 
 {% elif s.type == "faq" %}
-<section class="py-20 lg:py-24" style="{{ bg }}">
-  <div class="mx-auto max-w-3xl px-5">
-    <div class="text-center mb-10"><span class="accent-line mx-auto"></span><h2 class="text-3xl sm:text-4xl">{{ s.title }}</h2></div>
-    <div class="space-y-3">
-      {% for it in s.items %}
-      <details class="b2b-faq">
-        <summary>{{ it.q }}</summary>
-        <p class="text-gray-500 leading-relaxed">{{ it.a | safe }}</p>
-      </details>
-      {% endfor %}
-    </div>
+<section class="sec" style="{{ bg }}">
+  <div class="wrap h-faq">
+    <h2>{{ s.title }}</h2>
+    {% set faqItems = s.items %}{% include "faq-list.njk" %}
   </div>
 </section>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for it in s.items %}{"@type":"Question","name":{{ it.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ it.a | striptags | dump | safe }}}}{{ "," if not loop.last }}{% endfor %}]}
-</script>
+
+{% elif s.type == "trades" %}
+<section class="sec" style="{{ bg }}">
+  <div class="wrap">
+    <div class="sec__head"><h2>{{ s.title | safe }}</h2>{% if s.intro %}<p>{{ s.intro | safe }}</p>{% endif %}</div>
+    <div class="trades">{% for it in s.items %}<div{% if it.id %} id="{{ it.id }}"{% endif %}><h3>{{ it.title | safe }}</h3><p>{{ it.text | safe }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+{% elif s.type == "founder" %}
+<section class="sec" style="{{ bg }}">
+  <div class="wrap h-founder__grid">
+    {% include "founder-photo.njk" %}
+    <div>{% set f = s %}{% include "founder-story.njk" %}</div>
+  </div>
+</section>
+
+{% elif s.type == "method" %}
+<section class="sec" style="{{ bg }}">
+  <div class="wrap">{% set m = s %}{% include "method.njk" %}</div>
+</section>
+
+{% elif s.type == "cases" %}
+{% set hasCases = false %}{% for c in caseStudyPages %}{% if c.lang == lang %}{% set hasCases = true %}{% endif %}{% endfor %}
+{% if hasCases %}
+<section class="sec">
+  <div class="wrap"><div class="sec__head"><h2>{{ s.title }}</h2></div>{% include "case-list.njk" %}</div>
+</section>
+{% endif %}
+
+{% elif s.type == "plans" %}
+<section class="sec sec--tint">
+  <div class="wrap">
+    <div class="sec__head"><h2>{{ s.title | safe }}</h2>{% if s.intro %}<p>{{ s.intro | safe }}</p>{% endif %}</div>
+    {% include "plans-grid.njk" %}
+    <p class="mt-8"><a class="textlink" href="{{ '/es/paquetes/' if isEs else '/en/packages/' }}">{{ "Comparar los planes y ver las condiciones" if isEs else "Compare the plans and read the terms" }}</a></p>
+  </div>
+</section>
 
 {% elif s.type == "strip" %}
 <section class="border-b" style="border-color:var(--border);background:#fff">
@@ -223,15 +256,16 @@ layout: "base.njk"
 {{ content | safe }}
 
 <!-- CTA BAND -->
-{% if not hideCta %}
+{% if goal and not hideCta %}
+{% include "review-band.njk" %}
+{% elif not hideCta %}
 {% set c = cta if cta else {} %}
 <section class="py-20 lg:py-24" style="background:var(--dark)">
   <div class="mx-auto max-w-3xl px-5 text-center">
-    <span class="accent-line mx-auto"></span>
     <h2 class="text-3xl sm:text-4xl mb-5">{{ c.title or ("Cuéntanos qué necesitas. Si tienes un archivo de muestra, mándalo." if isEs else "Tell us what you need. Send a sample file if you have one.") }}</h2>
     <p class="text-lg leading-relaxed mb-8 text-gray-500">{{ c.text or ("Recibes una propuesta por escrito con alcance, plazo y precio, en inglés o en español." if isEs else "You get a written proposal with scope, timeline and price, in English or Spanish.") }}</p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a href="{{ proposalUrl }}" class="btn-primary justify-center">{{ "Solicitar propuesta" if isEs else "Request a proposal" }} →</a>
+      <a href="{{ proposalUrl }}" class="btn-primary" data-track="service_interest" data-track-location="closing"{% if serviceSlug %} data-track-service="{{ serviceSlug }}"{% endif %}>{{ proposalLabel }}</a>
       <a href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="btn-secondary justify-center">WhatsApp {{ site.phone }}</a>
     </div>
   </div>

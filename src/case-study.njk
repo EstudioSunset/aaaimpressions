@@ -1,0 +1,43 @@
+---js
+{
+  // One page per published AND verified case in _data/caseStudies.json, in both languages. Nothing is built while every case is a draft.
+  pagination: { data: "caseStudyPages", size: 1, alias: "c", addAllPagesToCollections: true },
+  permalink: (d) => `${d.c.url}index.html`,
+  layout: "base.njk",
+  eleventyComputed: {
+    lang: (d) => d.c.lang,
+    title: (d) => `${d.c["title_" + d.c.lang]} | AAA Impressions`,
+    metaDescription: (d) => d.c["summary_" + d.c.lang],
+    hreflangEn: (d) => `/en/case-studies/${d.c.slug}/`,
+    hreflangEs: (d) => `/es/casos-de-estudio/${d.c.slug}/`
+  }
+}
+---
+{% set isEs = c.lang == "es" %}
+<article data-view-event="case_study_view" data-view-item="{{ c.slug }}">
+  <section class="page-top">
+    <div class="wrap">
+      <p class="case__kind">{{ c.relationship_es if isEs else c.relationship_en }}</p>
+      <h1>{{ c.title_es if isEs else c.title_en }}</h1>
+      <p class="page-top__lede">{{ c.summary_es if isEs else c.summary_en }}</p>
+      {% if c.metrics.length %}
+      <dl class="case__metrics">{% for m in c.metrics %}<div><dt>{{ m.label_es if isEs else m.label_en }}</dt><dd>{{ m.value }}</dd></div>{% endfor %}</dl>
+      <p class="case__source">{{ "Fuente" if isEs else "Source" }}: {{ c.source_es if isEs else c.source_en }}. {{ c.period_es if isEs else c.period_en }}.</p>
+      {% endif %}
+    </div>
+  </section>
+  <section class="sec sec--tint">
+    <div class="wrap h-projects">
+      <h2>{{ "La situación" if isEs else "The situation" }}</h2>
+      <p>{{ c.situation_es if isEs else c.situation_en }}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap h-projects">
+      <h2>{{ "Qué se hizo" if isEs else "What was done" }}</h2>
+      <ol class="trades">{% for a in (c.actions_es if isEs else c.actions_en) %}<li><h3>{{ a[0] }}</h3><p>{{ a[1] }}</p></li>{% endfor %}</ol>
+    </div>
+    {% if c.image %}<div class="wrap"><img src="{{ c.image }}" alt="{{ (c.image_alt_es if isEs else c.image_alt_en) | escape }}" width="{{ c.image_width }}" height="{{ c.image_height }}" loading="lazy" decoding="async"></div>{% endif %}
+  </section>
+</article>
+{% include "review-band.njk" %}

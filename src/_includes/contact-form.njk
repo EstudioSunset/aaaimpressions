@@ -1,0 +1,29 @@
+{# Project and documentation request. Field names are the ones the Worker already reads. #}
+{% set isEs = lang == "es" %}
+<div class="form-alert" data-form-alert role="alert" tabindex="-1" hidden>
+  {{ "No pudimos enviar tu solicitud. Tus respuestas siguen aquí: vuelve a intentarlo, o escríbenos por" if isEs else "Your request didn't go through. Your answers are still here: please try again, or reach us by" }}
+  <a href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a> {{ "o al" if isEs else "or at" }} <a href="tel:{{ site.phoneRaw }}">{{ site.phone }}</a>.
+</div>
+<form id="project-request-form" name="project_request" class="form" action="{{ site.contactEndpoint or 'https://api.web3forms.com/submit' }}" method="POST" data-lead-form="project_request">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <input type="hidden" name="form_type" value="project_request">
+  <input type="hidden" name="access_key" value="b7214d3c-a9cb-45a9-a3e9-718367dbc5fd">
+  <input type="hidden" name="subject" value="{{ 'Nueva solicitud de propuesta | AAA Impressions' if isEs else 'New proposal request | AAA Impressions' }}">
+  <input type="hidden" name="from_name" value="AAA Impressions Web">
+  <input type="hidden" name="redirect" value="{{ site.baseUrl }}{{ '/es/gracias-contacto/' if isEs else '/en/contact-thank-you/' }}">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div><label for="ct-company">{{ "Empresa" if isEs else "Company" }}</label><input type="text" id="ct-company" name="company" required autocomplete="organization"></div>
+  <div><label for="ct-name">{{ "Tu nombre" if isEs else "Your name" }}</label><input type="text" id="ct-name" name="name" required autocomplete="name"></div>
+  <div><label for="ct-email">{{ "Correo electrónico" if isEs else "Email" }}</label><input type="email" id="ct-email" name="email" required autocomplete="email"></div>
+  <div><label for="ct-phone">{{ "Teléfono" if isEs else "Phone" }} <span>({{ "opcional" if isEs else "optional" }})</span></label><input type="tel" id="ct-phone" name="phone" autocomplete="tel"></div>
+  <div class="is-wide"><label for="ct-service">{{ "Servicio" if isEs else "Service" }}</label><select id="ct-service" name="service" required><option value="">{{ "Elige una opción" if isEs else "Choose one" }}</option>
+    <optgroup label="{{ 'Documentación y especialidades' if isEs else 'Documentation and specialties' }}">{% for s in inquiry.services %}{% if s.group == "docs" %}<option data-slug="{{ s.slug }}">{{ s.es if isEs else s.en }}</option>{% endif %}{% endfor %}</optgroup>
+    <optgroup label="{{ 'Proyectos de marketing' if isEs else 'Marketing projects' }}">{% for s in inquiry.services %}{% if s.group == "projects" %}<option data-slug="{{ s.slug }}">{{ s.es if isEs else s.en }}</option>{% endif %}{% endfor %}</optgroup></select></div>
+  <div><label for="ct-role">{{ "Puesto" if isEs else "Role" }} <span>({{ "opcional" if isEs else "optional" }})</span></label><input type="text" id="ct-role" name="role" autocomplete="organization-title"></div>
+  <div><label for="ct-volume">{{ "Cantidad aproximada" if isEs else "Approximate volume" }} <span>({{ "opcional" if isEs else "optional" }})</span></label><select id="ct-volume" name="volume"><option value="">{{ "No aplica" if isEs else "Doesn't apply" }}</option>{% for v in (["1 a 25 piezas","26 a 100 piezas","Más de 100","Continuo o mensual","Aún no lo sé"] if isEs else ["1 to 25 items","26 to 100 items","More than 100","Ongoing or monthly","Not sure yet"]) %}<option>{{ v }}</option>{% endfor %}</select></div>
+  <div class="is-wide"><label for="ct-message">{{ "¿Qué necesitas?" if isEs else "What do you need?" }}</label><textarea id="ct-message" name="message" required rows="5"></textarea></div>
+  <p class="fine is-wide">{{ "¿Tienes un archivo de muestra? Después de enviar, mándalo por" if isEs else "Have a sample file? After you send this, share it by" }} <a class="textlink" href="{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a> {{ "o a" if isEs else "or to" }} <a class="textlink" href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  {% include "form-captcha.njk" %}
+  <button type="submit" class="btn-primary is-wide">{{ "Enviar solicitud" if isEs else "Send request" }}</button>
+  <p class="fine is-wide">{{ "Usamos tus datos solo para responder a esta solicitud." if isEs else "We use your details only to answer this request." }}</p>
+</form>

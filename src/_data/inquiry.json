@@ -1,0 +1,44 @@
+{
+  "_readme": "Options for the two forms. 'services' feeds the contact form and maps pages to a preselected service (?service=slug). 'goals' and 'budgets' feed the marketing review form (?goal=slug&plan=id).",
+  "goals": [
+    { "slug": "leads", "en": "Generate more leads", "es": "Conseguir más clientes potenciales" },
+    { "slug": "ads", "en": "Improve advertising performance", "es": "Mejorar el rendimiento de mis anuncios" },
+    { "slug": "sales", "en": "Increase online sales", "es": "Aumentar las ventas en línea" },
+    { "slug": "conversions", "en": "Get more inquiries from my website", "es": "Recibir más consultas desde mi sitio web" },
+    { "slug": "website", "en": "Build or redesign a website", "es": "Crear o rediseñar un sitio web" },
+    { "slug": "spanish", "en": "Reach Spanish-speaking customers", "es": "Llegar a clientes que hablan español" },
+    { "slug": "other", "en": "Something else", "es": "Otra cosa" }
+  ],
+  "budgets": [
+    { "slug": "none", "en": "Not advertising yet", "es": "Todavía no hago anuncios" },
+    { "slug": "under_1000", "en": "Under $1,000", "es": "Menos de $1,000" },
+    { "slug": "1000_3000", "en": "$1,000 to $3,000", "es": "De $1,000 a $3,000" },
+    { "slug": "3000_10000", "en": "$3,000 to $10,000", "es": "De $3,000 a $10,000" },
+    { "slug": "over_10000", "en": "More than $10,000", "es": "Más de $10,000" },
+    { "slug": "not_sure", "en": "Not sure", "es": "No lo sé" }
+  ],
+  "services": [
+    { "slug": "spec-sheets", "group": "docs", "en": "Branded spec sheets", "es": "Fichas técnicas con tu marca", "urls": ["/en/solutions/spec-sheets/", "/es/soluciones/fichas-tecnicas/"] },
+    { "slug": "safety", "group": "docs", "en": "Bilingual safety and training materials", "es": "Seguridad y capacitación bilingüe", "urls": ["/en/solutions/bilingual-safety-training/", "/es/soluciones/seguridad-capacitacion-bilingue/"] },
+    { "slug": "hazcom", "group": "docs", "en": "HazCom program (bilingual)", "es": "Programa HazCom bilingüe", "urls": ["/en/solutions/hazcom-bilingual-program/", "/es/soluciones/hazcom-comunicacion-de-peligros/"] },
+    { "slug": "signs", "group": "docs", "en": "OSHA/ANSI safety signs", "es": "Letreros de seguridad OSHA/ANSI", "urls": ["/en/solutions/osha-ansi-safety-signs/", "/es/soluciones/senalizacion-seguridad-osha-ansi/"] },
+    { "slug": "loto", "group": "docs", "en": "Lockout/tagout procedures", "es": "Bloqueo y etiquetado (LOTO)", "urls": ["/en/solutions/lockout-tagout-visual-procedures/", "/es/soluciones/procedimientos-bloqueo-etiquetado/"] },
+    { "slug": "forklift", "group": "docs", "en": "Forklift training materials", "es": "Materiales de montacargas", "urls": ["/en/solutions/forklift-training-materials-spanish/", "/es/soluciones/materiales-capacitacion-montacargas/"] },
+    { "slug": "posters", "group": "docs", "en": "Workplace posters", "es": "Carteles laborales", "urls": ["/en/solutions/workplace-poster-compliance/", "/es/soluciones/carteles-laborales-obligatorios/"] },
+    { "slug": "pool-labels", "group": "docs", "en": "Pool chemical Spanish labels", "es": "Etiquetas de químicos para piscina", "urls": ["/en/solutions/pool-chemical-spanish-labels/", "/es/soluciones/etiquetas-quimicos-piscina-espanol/"] },
+    { "slug": "translation", "group": "docs", "en": "Technical translation", "es": "Traducción técnica", "urls": ["/en/solutions/technical-translation/", "/es/soluciones/traduccion-tecnica/"] },
+    { "slug": "product-content", "group": "docs", "en": "E-commerce product content", "es": "Contenido de producto", "urls": ["/en/solutions/product-content/", "/es/soluciones/contenido-de-producto/"] },
+    { "slug": "audio", "group": "docs", "en": "Spanish jingles and audio", "es": "Jingles y audio en español", "urls": ["/en/solutions/spanish-jingles/", "/es/soluciones/jingles-en-espanol/"] },
+    { "slug": "google-business-profile", "group": "projects", "en": "Google Business Profile optimization", "es": "Optimización del perfil de Google Business", "urls": [] },
+    { "slug": "ad-setup", "group": "projects", "en": "Advertising campaign setup", "es": "Configuración de campañas de anuncios", "urls": [] },
+    { "slug": "landing-page", "group": "projects", "en": "Landing page", "es": "Landing page", "urls": [] },
+    { "slug": "small-business-website", "group": "projects", "en": "Small business website", "es": "Sitio web para negocio local", "urls": [] },
+    { "slug": "b2b-website", "group": "projects", "en": "Industrial or B2B website", "es": "Sitio web industrial o B2B", "urls": [] },
+    { "slug": "branding", "group": "projects", "en": "Branding", "es": "Branding", "urls": ["/en/services/branding-logo-design-treasure-coast/", "/es/servicios/branding-diseno-logo-treasure-coast/"] },
+    { "slug": "print", "group": "projects", "en": "Business printing", "es": "Impresión para empresas", "urls": ["/en/services/print-materials-treasure-coast/", "/es/servicios/materiales-impresos-treasure-coast/"] },
+    { "slug": "social", "group": "projects", "en": "LinkedIn and social media", "es": "LinkedIn y redes sociales", "urls": [] },
+    { "slug": "ecommerce", "group": "projects", "en": "E-commerce optimization", "es": "Optimización de tienda en línea", "urls": [] },
+    { "slug": "ai-automation", "group": "projects", "en": "Bilingual AI and marketing automation", "es": "Automatización de marketing con IA", "urls": ["/en/solutions/ai-automation/", "/es/soluciones/automatizacion-ia/"] },
+    { "slug": "other", "group": "projects", "en": "Something else", "es": "Otra cosa", "urls": [] }
+  ]
+}

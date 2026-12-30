@@ -1,0 +1,8 @@
+{# The three folded A's of the logo, one per step of the AAA Method. `ribbonPart` = 1, 2 or 3 draws a single A. #}
+{% set A = [["#0B2FB8","#1F6BFF","#0A2391"],["#0E93D6","#19B9F5","#0C5FC4"],["#4A22C4","#8B5CF6","#33189A"]] %}
+{% set c = A[ribbonPart - 1] %}
+<svg class="aaa-a" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+  <polygon fill="{{ c[2] }}" points="62,118 238,118 262,162 38,162"/>
+  <polygon fill="{{ c[0] }}" points="0,200 62,200 168,0 106,0"/>
+  <polygon fill="{{ c[1] }}" points="106,0 168,0 300,200 238,200 "/>
+</svg>

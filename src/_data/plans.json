@@ -1,0 +1,67 @@
+{
+  "_readme": "Single source for monthly plan and project prices. Used by the homepage, the pricing page, the review form and the home structured data. If a price changes here, also change worker/src/offer.json and run `npm run check:offer`.",
+  "setupFrom": "$500",
+  "items": [
+    {
+      "id": "essential", "name": "Essential", "price": "$800", "amount": 800,
+      "for_en": "For a business that wants one channel working properly before adding another.",
+      "for_es": "Para un negocio que quiere un canal funcionando bien antes de sumar otro.",
+      "features_en": ["One advertising platform", "Campaign management, optimized every week", "Conversion tracking", "One landing page improvement per month", "Monthly performance report", "Monthly strategy call"],
+      "features_es": ["Una plataforma de anuncios", "Manejo de campañas, optimizadas cada semana", "Medición de conversiones", "Una mejora de landing page al mes", "Reporte mensual de resultados", "Llamada mensual de estrategia"]
+    },
+    {
+      "id": "growth", "name": "Growth", "price": "$1,250", "amount": 1250,
+      "for_en": "For a business that needs search and social ads, plus fresh content to support them.",
+      "for_es": "Para un negocio que necesita anuncios en búsqueda y redes, con contenido nuevo que los respalde.",
+      "features_en": ["Two advertising platforms", "Campaign management and optimization", "Conversion tracking", "Two landing page improvements per month", "Four social media graphics", "Two edited short videos", "Google Business Profile management", "Monthly report and strategy call"],
+      "features_es": ["Dos plataformas de anuncios", "Manejo y optimización de campañas", "Medición de conversiones", "Dos mejoras de landing page al mes", "Cuatro gráficos para redes sociales", "Dos videos cortos editados", "Manejo del perfil de Google Business", "Reporte mensual y llamada de estrategia"]
+    },
+    {
+      "id": "premium", "name": "Premium", "price": "$1,800", "amount": 1800,
+      "for_en": "For an established business running several channels that wants one person accountable for all of them.",
+      "for_es": "Para un negocio establecido con varios canales que quiere un solo responsable de todos.",
+      "features_en": ["Up to three advertising platforms", "Advanced campaign management", "Conversion optimization", "Three landing page improvements per month", "Eight social media graphics", "Four edited short videos", "Google Business Profile management", "Performance report", "Two strategy calls per month"],
+      "features_es": ["Hasta tres plataformas de anuncios", "Manejo avanzado de campañas", "Optimización de conversiones", "Tres mejoras de landing page al mes", "Ocho gráficos para redes sociales", "Cuatro videos cortos editados", "Manejo del perfil de Google Business", "Reporte de resultados", "Dos llamadas de estrategia al mes"]
+    }
+  ],
+  "compare": [
+    { "en": "Advertising platforms", "es": "Plataformas de anuncios", "v_en": ["One", "Two", "Up to three"], "v_es": ["Una", "Dos", "Hasta tres"] },
+    { "en": "Campaign management", "es": "Manejo de campañas", "v_en": ["Weekly optimization", "Ongoing optimization", "Advanced management"], "v_es": ["Optimización semanal", "Optimización continua", "Manejo avanzado"] },
+    { "en": "Conversion tracking", "es": "Medición de conversiones", "v_en": ["Yes", "Yes", "Yes"], "v_es": ["Sí", "Sí", "Sí"] },
+    { "en": "Landing page improvements per month", "es": "Mejoras de landing page al mes", "v_en": ["1", "2", "3"], "v_es": ["1", "2", "3"] },
+    { "en": "Social media graphics per month", "es": "Gráficos para redes al mes", "v_en": ["Not included", "4", "8"], "v_es": ["No incluido", "4", "8"] },
+    { "en": "Edited short videos per month", "es": "Videos cortos editados al mes", "v_en": ["Not included", "2", "4"], "v_es": ["No incluido", "2", "4"] },
+    { "en": "Google Business Profile management", "es": "Manejo del perfil de Google Business", "v_en": ["Not included", "Yes", "Yes"], "v_es": ["No incluido", "Sí", "Sí"] },
+    { "en": "Report", "es": "Reporte", "v_en": ["Monthly", "Monthly", "Monthly"], "v_es": ["Mensual", "Mensual", "Mensual"] },
+    { "en": "Strategy calls per month", "es": "Llamadas de estrategia al mes", "v_en": ["1", "1", "2"], "v_es": ["1", "1", "2"] }
+  ],
+  "terms_en": [
+    ["Ad spend is separate.", "You pay Google, Microsoft or Meta directly. The plan covers our work."],
+    ["Setup starts at $500.", "One time, to build or repair your campaigns and tracking before the first month."],
+    ["You own your accounts.", "Ad accounts, data and pages stay in your name, during and after our work."],
+    ["Videos use your footage.", "You send clips from your phone or jobs. We edit them."],
+    ["Bigger work is quoted apart.", "New websites, advanced integrations and extra production have their own price."],
+    ["Scope comes first, in writing.", "You know what is included before anything starts."],
+    ["No guaranteed results.", "Nobody can honestly promise rankings, revenue or ad results. We show you what happened and what we will change."]
+  ],
+  "terms_es": [
+    ["La inversión en anuncios va aparte.", "Le pagas directamente a Google, Microsoft o Meta. El plan cubre nuestro trabajo."],
+    ["La configuración empieza en $500.", "Un solo pago para crear o corregir tus campañas y la medición antes del primer mes."],
+    ["Tus cuentas son tuyas.", "Cuentas de anuncios, datos y páginas quedan a tu nombre, durante y después del trabajo."],
+    ["Los videos usan tu material.", "Mandas clips de tu teléfono o de tus trabajos. Nosotros los editamos."],
+    ["Lo más grande se cotiza aparte.", "Sitios web nuevos, integraciones avanzadas y producción extra tienen su propio precio."],
+    ["Primero el alcance, por escrito.", "Sabes qué está incluido antes de empezar."],
+    ["Sin resultados garantizados.", "Nadie puede prometer con honestidad posiciones, ventas o resultados de anuncios. Te mostramos qué pasó y qué vamos a cambiar."]
+  ],
+  "projects": [
+    { "slug": "google-business-profile", "en": "Google Business Profile optimization", "es": "Optimización del perfil de Google Business", "price": "$250" },
+    { "slug": "ad-setup", "en": "Advertising campaign setup", "es": "Configuración de campañas de anuncios", "price": "$500" },
+    { "slug": "landing-page", "en": "Landing page", "es": "Landing page", "price": "$500" },
+    { "slug": "small-business-website", "en": "Small business website", "es": "Sitio web para negocio local", "price": "$1,200" },
+    { "slug": "b2b-website", "en": "Industrial or B2B website", "es": "Sitio web industrial o B2B", "price": "$2,500" },
+    { "slug": "spec-sheets", "en": "Spec sheets and technical documentation", "es": "Fichas técnicas y documentación", "price": "$75", "unit_en": "per sheet", "unit_es": "por ficha" },
+    { "slug": "branding", "en": "Branding and visual identity", "es": "Branding e identidad visual", "price": null },
+    { "slug": "ecommerce", "en": "E-commerce optimization", "es": "Optimización de tienda en línea", "price": null },
+    { "slug": "ai-automation", "en": "Marketing automation", "es": "Automatización de marketing", "price": null }
+  ]
+}

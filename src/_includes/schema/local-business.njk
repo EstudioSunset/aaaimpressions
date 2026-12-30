@@ -1,18 +1,30 @@
+{% set isEs = lang == "es" %}
+{% set svc = [
+  ["Google Ads y Microsoft Advertising","Google Ads and Microsoft Advertising","/es/servicios/google-ads-treasure-coast/","/en/services/google-ads-treasure-coast/"],
+  ["Publicidad en Facebook e Instagram","Facebook and Instagram advertising","/es/servicios/publicidad-facebook-instagram-treasure-coast/","/en/services/facebook-instagram-ads-treasure-coast/"],
+  ["Sitios web y landing pages","Websites and landing pages","/es/servicios/diseno-web-treasure-coast/","/en/services/web-design-treasure-coast/"],
+  ["Optimización de conversiones y analítica","Conversion optimization and analytics","/es/servicios/optimizacion-de-conversiones/","/en/services/conversion-rate-optimization/"],
+  ["Redes sociales y contenido","Social media and creative content","/es/servicios/manejo-redes-sociales-treasure-coast/","/en/services/social-media-management-treasure-coast/"],
+  ["Marketing para e-commerce y automatización","E-commerce marketing and automation","/es/servicios/marketing-ecommerce/","/en/services/ecommerce-marketing/"],
+  ["Marketing local y SEO","Local marketing and SEO","/es/servicios/agencia-marketing-digital-treasure-coast/","/en/services/digital-marketing-treasure-coast/"],
+  ["Fichas técnicas con tu marca","Branded spec sheets","/es/soluciones/fichas-tecnicas/","/en/solutions/spec-sheets/"],
+  ["Seguridad y capacitación bilingüe","Bilingual safety and training materials","/es/soluciones/seguridad-capacitacion-bilingue/","/en/solutions/bilingual-safety-training/"],
+  ["Contenido de producto","E-commerce product content","/es/soluciones/contenido-de-producto/","/en/solutions/product-content/"],
+  ["Traducción técnica","Technical translation","/es/soluciones/traduccion-tecnica/","/en/solutions/technical-translation/"]
+] %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": "{{ site.baseUrl }}/#localbusiness",
   "name": "AAA Impressions",
-  "description": "{{ 'Agencia de marketing B2B y documentación técnica para fabricantes, bodegas y constructoras, en inglés y español. Treasure Coast, Florida, con servicio remoto en EE.UU.' if lang == 'es' else 'B2B marketing and technical documentation agency for manufacturers, warehouses and contractors, in English and Spanish. Treasure Coast, Florida, with remote service across the US.' }}",
+  "description": "{{ 'Marketing digital y optimización de conversiones para contratistas, fabricantes y negocios en crecimiento, en inglés y español. Vero Beach, Florida, con servicio en el Treasure Coast y en todo EE.UU.' if isEs else 'Digital marketing and conversion optimization for contractors, manufacturers and growing businesses, in English and Spanish. Based in Vero Beach, Florida, serving the Treasure Coast and the United States.' }}",
   "url": "{{ site.baseUrl }}/",
   "logo": "{{ site.baseUrl }}/assets/img/aaa-impressions-logo-1200.webp",
   "telephone": "{{ site.phoneRaw }}",
   "email": "{{ site.email }}",
   "image": "{{ site.baseUrl }}{{ site.ogImage }}",
-  "sameAs": [
-    "{{ site.facebook }}"
-  ],
+  "sameAs": ["{{ site.facebook }}"],
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Vero Beach",
@@ -21,25 +33,29 @@
     "addressCountry": "US"
   },
   "areaServed": [
-    { "@type": "AdministrativeArea", "name": "Treasure Coast, Florida" },
+    { "@type": "City", "name": "Vero Beach, Florida" },
+    { "@type": "City", "name": "Sebastian, Florida" },
+    { "@type": "City", "name": "Fort Pierce, Florida" },
+    { "@type": "City", "name": "Port St. Lucie, Florida" },
+    { "@type": "City", "name": "Stuart, Florida" },
     { "@type": "State", "name": "Florida" },
     { "@type": "Country", "name": "United States" }
   ],
   "priceRange": "$$",
-  "knowsLanguage": ["Spanish", "English"],
+  "knowsLanguage": ["English", "Spanish"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "{{ 'Servicios B2B' if lang == 'es' else 'B2B services' }}",
+    "name": "{{ 'Planes y servicios de marketing' if isEs else 'Marketing plans and services' }}",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Fichas técnicas con tu marca' if lang == 'es' else 'Branded spec sheets' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Seguridad y capacitación bilingüe' if lang == 'es' else 'Bilingual safety and training materials' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Contenido de producto para e-commerce' if lang == 'es' else 'E-commerce product content' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Jingles y audio en español' if lang == 'es' else 'Spanish jingles and audio spots' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Automatización con IA bilingüe' if lang == 'es' else 'Bilingual AI automation' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Sitios web B2B' if lang == 'es' else 'B2B websites' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Google Ads y Microsoft Ads' if lang == 'es' else 'Google Ads and Microsoft Ads' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'Branding industrial' if lang == 'es' else 'Industrial branding' }}" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ 'LinkedIn y redes para empresas' if lang == 'es' else 'LinkedIn and social media for companies' }}" } }
+      {% for p in plans.items %}{
+        "@type": "Offer",
+        "name": "{{ 'Plan ' + p.name if isEs else p.name + ' plan' }}",
+        "url": "{{ site.baseUrl }}{{ '/es/paquetes/' if isEs else '/en/packages/' }}",
+        "description": {{ (p.for_es if isEs else p.for_en) | dump | safe }},
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": {{ p.amount }}, "priceCurrency": "USD", "unitCode": "MON" }
+      },
+      {% endfor %}{% for s in svc %}{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{{ s[0] if isEs else s[1] }}", "url": "{{ site.baseUrl }}{{ s[2] if isEs else s[3] }}" } }{{ "," if not loop.last }}
+      {% endfor %}
     ]
   }
 }
